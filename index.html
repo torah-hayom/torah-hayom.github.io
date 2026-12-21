@@ -1,75 +1,754 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Torah Hayom — aide et confidentialité</title>
-<meta name="description" content="Torah Hayom, l'étude, la prière et la halakha du jour en français et en hébreu : aide, confidentialité et contact.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Torah Hayom — Help, Support &amp; Privacy Policy</title>
+<meta name="description" content="Torah Hayom: daily Torah study, prayer, Halacha, and Zmanim offline in Hebrew, English, and French. Help, Privacy Policy, Sources, and Contact.">
 <style>
-  :root { --bg: #f7f4ee; --card: #ffffff; --text: #1a1d26; --muted: #5d6170; --accent: #2a4ca3; --gold: #755720; --line: #e6e1d6; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #0e1220; --card: #171c2c; --text: #eceef3; --muted: #a3a9b9; --accent: #8eaaf0; --gold: #e6c47d; --line: #283048; }
+  :root {
+    --bg: #f7f4ee;
+    --card: #ffffff;
+    --card-subtle: #faf8f3;
+    --text: #1a1d26;
+    --muted: #5d6170;
+    --accent: #2a4ca3;
+    --gold: #755720;
+    --gold-ring: #c69f4f;
+    --gold-soft: rgba(168, 130, 63, 0.13);
+    --line: #e6e1d6;
+    --shadow: 0 1px 2px rgba(26, 29, 38, 0.04), 0 8px 24px rgba(26, 29, 38, 0.045);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    --font-serif: ui-serif, "New York", "Iowan Old Style", Georgia, "Times New Roman", serif;
   }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
-  header { margin-bottom: 28px; }
-  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; }
-  h1 span { color: var(--accent); }
-  .lead { color: var(--muted); margin: 0; }
-  section { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; margin: 16px 0; }
-  h2 { font-size: 20px; margin: 0 0 10px; color: var(--gold); }
-  p, li { margin: 8px 0; }
-  ul { padding-inline-start: 20px; }
-  a { color: var(--accent); }
-  .he { direction: rtl; text-align: right; font-size: 16px; color: var(--muted); }
-  footer { color: var(--muted); font-size: 14px; text-align: center; margin-top: 28px; }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1220;
+      --card: #171c2c;
+      --card-subtle: #1d2336;
+      --text: #eceef3;
+      --muted: #a3a9b9;
+      --accent: #8eaaf0;
+      --gold: #e6c47d;
+      --gold-ring: #d4b06a;
+      --gold-soft: rgba(230, 196, 125, 0.14);
+      --line: #283048;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--bg);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font: 16.5px/1.62 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  [dir="rtl"] body {
+    --font-serif: "Frank Ruhl Libre", "David Libre", ui-serif, Georgia, "Times New Roman", serif;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .page {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: max(18px, env(safe-area-inset-top)) 16px max(56px, env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 640px) {
+    .page {
+      padding: 28px 22px 72px;
+    }
+  }
+
+  /* Top navigation bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    margin-bottom: 26px;
+  }
+
+  .support-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .support-link:hover {
+    border-color: var(--gold-ring);
+    background: var(--gold-soft);
+  }
+
+  .support-link svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    gap: 2px;
+    margin-inline-start: auto;
+  }
+
+  .lang-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    min-height: 32px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .lang-btn:hover {
+    color: var(--text);
+  }
+
+  .lang-btn[aria-pressed="true"] {
+    background: var(--gold-soft);
+    color: var(--gold);
+  }
+
+  /* Header */
+  header {
+    margin-bottom: 24px;
+  }
+
+  .kicker {
+    margin: 0 0 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--gold);
+  }
+
+  [dir="rtl"] .kicker {
+    letter-spacing: 0;
+    font-size: 14px;
+  }
+
+  h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(27px, 5vw, 34px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+    text-wrap: balance;
+  }
+
+  h1 .brand {
+    color: var(--accent);
+  }
+
+  .lead {
+    color: var(--muted);
+    margin: 0;
+    max-width: 60ch;
+  }
+
+  .quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .quick-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .quick-pill:hover {
+    color: var(--text);
+    border-color: var(--gold-ring);
+    background: var(--gold-soft);
+  }
+
+  /* Editorial sections */
+  section {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 22px 24px;
+    margin: 16px 0;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 18px;
+    transition: border-color 0.25s ease;
+  }
+
+  @media (max-width: 480px) {
+    section {
+      padding: 18px 18px;
+      border-radius: 18px;
+    }
+  }
+
+  .anchor-alias {
+    position: absolute;
+    top: -18px;
+    inset-inline-start: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
+  section:target,
+  section:has(.anchor-alias:target) {
+    border-color: var(--gold-ring);
+  }
+
+  h2 {
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    color: var(--gold);
+    line-height: 1.28;
+  }
+
+  p,
+  li {
+    margin: 9px 0;
+  }
+
+  p:last-child,
+  ul:last-child {
+    margin-bottom: 0;
+  }
+
+  ul {
+    margin: 10px 0 0;
+    padding-inline-start: 20px;
+  }
+
+  li::marker {
+    color: var(--gold-ring);
+  }
+
+  .privacy-highlight {
+    margin: 0 0 12px;
+    padding: 12px 15px;
+    border-radius: 12px;
+    background: var(--card-subtle);
+    border: 1px solid var(--line);
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .static-i18n-summary {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+
+  .static-i18n-summary[hidden] {
+    display: none;
+  }
+
+  .static-i18n-summary .he {
+    direction: rtl;
+    text-align: right;
+  }
+
+  .contact-secondary {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  footer {
+    color: var(--muted);
+    font-size: 13.5px;
+    text-align: center;
+    margin-top: 30px;
+    line-height: 1.6;
+  }
+
+  footer a {
+    color: var(--muted);
+  }
+
+  footer a:hover {
+    color: var(--accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <h1><span>Torah Hayom</span> — aide et confidentialité</h1>
-    <p class="lead">L'étude, la prière et la halakha du jour, en français et en hébreu, sans connexion.</p>
-  </header>
+<div class="page">
+  <nav class="topbar" id="topbar-nav" aria-label="Navigation">
+    <a class="support-link" id="support-page-link" href="soutenir.html?lang=en">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+      </svg>
+      <span data-i18n="supportNavLabel">Support</span>
+    </a>
 
-  <section id="aide">
-    <h2>Aide</h2>
-    <ul>
-      <li><strong>Aujourd'hui</strong> : la date hébraïque, le ciel des horaires (glisse le doigt pour parcourir la journée), l'office du moment et tes programmes d'étude.</li>
-      <li><strong>Prier</strong> : choisis ton noussa'h (Séfarade, Ashkénaze, Habad ou Rambam) dans les réglages. Les ajouts du jour s'affichent d'eux-mêmes ; « avec minyan » déplie ce qui ne se dit qu'à dix.</li>
-      <li><strong>Étudier</strong> : coche les programmes à suivre (Halakha du jour, paracha, Daf Yomi, Rambam…). La halakha du jour suit ton noussa'h et la période de l'année.</li>
-      <li><strong>Bibliothèque</strong> et <strong>Recherche</strong> : près de 600 livres, avec leurs commentaires et les liens entre les sources.</li>
-      <li><strong>Horaires</strong> : touche le lieu pour choisir une ville ou ta position.</li>
-      <li><strong>Widgets</strong> : appui long sur l'écran d'accueil › « + » › Torah Hayom : « Halakha du jour » ou « Horaires du jour ».</li>
-    </ul>
-  </section>
+    <div class="lang-switch" id="lang-switch" role="group" aria-label="Choose language">
+      <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" lang="fr">FR</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="he" aria-pressed="false" lang="he">עברית</button>
+    </div>
+  </nav>
 
-  <section id="confidentialite">
-    <h2>Confidentialité</h2>
-    <p>Torah Hayom ne collecte aucune donnée personnelle. Pas de compte, pas de publicité, pas de traceur, pas de statistiques.</p>
-    <ul>
-      <li><strong>Ta position</strong> sert seulement à calculer les horaires (Chabbat, prières) là où tu te trouves, et seulement si tu l'autorises. Elle reste sur ton iPhone. Pour afficher le nom de ta ville, ou quand tu cherches une ville, l'app utilise le service de géocodage d'Apple, qui reçoit alors la position ou le nom cherché, selon la politique de confidentialité d'Apple.</li>
-      <li><strong>Tes réglages et ton étude</strong> (programmes, avancement, dates personnelles) restent sur ton appareil. Si iCloud est activé, ils sont aussi synchronisés dans ton propre compte iCloud pour les retrouver sur un autre appareil : Torah Hayom n'y a pas accès.</li>
-      <li><strong>Les widgets</strong> lisent une copie de ces réglages, sur ton appareil.</li>
-      <li><strong>Les rappels</strong> sont des notifications locales, programmées sur ton appareil. Tu peux les désactiver dans les réglages.</li>
-      <li><strong>Les textes</strong> sont tous inclus dans l'app : la lecture et la recherche ne passent par aucun serveur.</li>
-      <li>Supprimer l'app efface toutes ses données de l'appareil. Pour effacer aussi la synchronisation iCloud, désactive ou supprime les données de Torah Hayom dans Réglages › [ton nom] › iCloud.</li>
-    </ul>
-    <p class="he">תורה היום אינה אוספת שום מידע אישי: אין חשבון, אין פרסומות ואין מעקב. המיקום משמש רק לחישוב הזמנים ונשאר במכשיר, וההגדרות נשמרות במכשיר שלך (ובחשבון iCloud האישי שלך, אם הוא מופעל).</p>
-  </section>
+  <main>
+    <header>
+      <p class="kicker" data-i18n="kicker">Torah Hayom · iPhone, iPad &amp; Mac</p>
+      <h1>
+        <span class="brand" data-i18n="brand">Torah Hayom</span><span data-i18n="titleSuffix"> — Help &amp; Privacy</span>
+      </h1>
+      <p class="lead" data-i18n="lead">Daily Torah study, prayer, Halacha, and Zmanim in Hebrew, English, and French — offline, with no ads, no subscription, and open access.</p>
 
-  <section id="sources">
-    <h2>Sources</h2>
-    <p>Les textes viennent de bibliothèques libres (Sefaria et leurs éditeurs), sous leurs licences respectives. Les traductions des commentaires et des textes sans traduction française libre sont faites avec l'aide de l'intelligence artificielle et en cours de relecture : en cas de doute, le texte hébreu fait foi.</p>
-  </section>
+      <nav class="quick-nav" id="quick-nav" aria-label="Page sections">
+        <a class="quick-pill" id="pill-help" href="#support" data-i18n="pillHelp">Help</a>
+        <a class="quick-pill" id="pill-privacy" href="#privacy" data-i18n="pillPrivacy">Privacy Policy</a>
+        <a class="quick-pill" href="#sources" data-i18n="pillSources">Sources</a>
+        <a class="quick-pill" href="#contact" data-i18n="pillContact">Contact</a>
+      </nav>
+    </header>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Une question, une erreur dans un texte, une idée : <a href="mailto:samuel.binisti@gmail.com">samuel.binisti@gmail.com</a>.</p>
-  </section>
+    <section id="aide" aria-labelledby="help-heading">
+      <span id="support" class="anchor-alias" aria-hidden="true"></span>
+      <span id="help" class="anchor-alias" aria-hidden="true"></span>
+      <h2 id="help-heading" data-i18n="helpHeading">Help &amp; Support</h2>
+      <ul>
+        <li>
+          <strong data-i18n="helpTodayLabel">Today</strong><span data-i18n="colon">: </span><span data-i18n="helpTodayBody">Hebrew date, interactive Zmanim sky (swipe to browse the day), Shabbat and holiday times, the current prayer service, and your daily study tracks.</span>
+        </li>
+        <li>
+          <strong data-i18n="helpPrayLabel">Pray</strong><span data-i18n="colon">: </span><span data-i18n="helpPrayBody">4 Nusachim (Sephardic, Ashkenazi, Chabad, and Rambam) selectable in Settings. Dynamic daily and seasonal additions appear automatically, and the Solo / Minyan toggle expands sections recited with a quorum. Includes English and French translations, phonetics, and a complete blessings guide.</span>
+        </li>
+        <li>
+          <strong data-i18n="helpStudyLabel">Study</strong><span data-i18n="colon">: </span><span data-i18n="helpStudyBody">Follow the daily schedules that fit your routine: Daily Halacha (adapted to your Nusach and the Jewish calendar), weekly Parasha, Daf Yomi, Daily Rambam, Mishnah Yomit, and more.</span>
+        </li>
+        <li>
+          <strong data-i18n="helpLibraryLabel">Library &amp; Search</strong><span data-i18n="colon">: </span><span data-i18n="helpLibraryBody">Nearly 600 Jewish texts bundled directly inside the app — including 480+ books and 94,000+ commentaries in English via Sefaria — with cross-source links and fast offline full-text search.</span>
+        </li>
+        <li>
+          <strong data-i18n="helpZmanimLabel">Zmanim &amp; Calendar</strong><span data-i18n="colon">: </span><span data-i18n="helpZmanimBody">Tap the location name to choose any city or use your current position (with elevation support) for accurate halachic times, Shabbat candle lighting and Havdalah, the Hebrew calendar, and the Jerusalem compass.</span>
+        </li>
+        <li>
+          <strong data-i18n="helpWidgetsLabel">4 Home Screen Widgets</strong><span data-i18n="colon">: </span><span data-i18n="helpWidgetsBody">Long-press your Home Screen › "+" › Torah Hayom to add Daily Halacha, Daily Zmanim, Torah &amp; Mussar Quotes, or Tanakh Verse.</span>
+        </li>
+      </ul>
+    </section>
 
-  <footer>Torah Hayom · mise à jour le 16 décembre 2026</footer>
-</main>
+    <section id="confidentialite" aria-labelledby="privacy-heading">
+      <span id="privacy" class="anchor-alias" aria-hidden="true"></span>
+      <h2 id="privacy-heading" data-i18n="privacyHeading">Privacy Policy</h2>
+      <p class="privacy-highlight" data-i18n="privacyIntro">Torah Hayom collects zero personal data. No user account, no advertising, no trackers, and no analytics.</p>
+      <ul>
+        <li>
+          <strong data-i18n="privLocationLabel">Location</strong><span data-i18n="colon">: </span><span data-i18n="privLocationBody">Used only while the app is open (and only if you grant permission) to compute local Zmanim and Shabbat times with elevation and to orient the Jerusalem compass. Your coordinates stay on your device. To display your city name or search for a city, the app uses Apple's geocoding service, which receives the position or search query under Apple's privacy policy.</span>
+        </li>
+        <li>
+          <strong data-i18n="privSyncLabel">Settings &amp; Study Progress</strong><span data-i18n="colon">: </span><span data-i18n="privSyncBody">Your preferences, study tracks, reading progress, and personal dates are stored on your device. If iCloud is enabled, they sync privately through your own Apple iCloud account so you can access them on your other devices; Torah Hayom has no access to them.</span>
+        </li>
+        <li>
+          <strong data-i18n="privWidgetsLabel">Widgets &amp; Local Reminders</strong><span data-i18n="colon">: </span><span data-i18n="privWidgetsBody">Widgets read your settings strictly on your device, and reminders are local notifications scheduled on your device without external servers. You can disable reminders at any time in Settings.</span>
+        </li>
+        <li>
+          <strong data-i18n="privOfflineLabel">Offline Library</strong><span data-i18n="colon">: </span><span data-i18n="privOfflineBody">All texts, commentaries, and search indexes are bundled inside the app. Reading and searching never contact any server.</span>
+        </li>
+        <li>
+          <strong data-i18n="privTipsLabel">Optional Voluntary Tips</strong><span data-i18n="colon">: </span><span data-i18n="privTipsBody">Optional voluntary tips are processed solely by Apple through StoreKit. Torah Hayom collects no payment details and no personal information.</span>
+        </li>
+        <li>
+          <strong data-i18n="privDeleteLabel">Data Deletion</strong><span data-i18n="colon">: </span><span data-i18n="privDeleteBody">Deleting the app erases all data stored on your device. To also remove iCloud sync data, turn off or delete Torah Hayom's data in iOS Settings › [Your Name] › iCloud.</span>
+        </li>
+      </ul>
+
+      <div class="static-i18n-summary" id="static-i18n-summary">
+        <p lang="fr"><strong>Confidentialité (FR) :</strong> Torah Hayom ne collecte aucune donnée personnelle : aucun compte, aucune publicité, aucun traceur, aucune statistique. La position (si autorisée, uniquement app ouverte) reste sur l'appareil pour les zmanim, Chabbat avec altitude et la boussole vers Jérusalem (géocodage de ville via Apple selon sa politique). Les réglages et l'étude restent sur l'appareil (et dans ton propre compte iCloud si activé, sans accès pour Torah Hayom), les widgets et rappels sont locaux, la bibliothèque est 100 % hors ligne, et les dons volontaires facultatifs passent uniquement par Apple StoreKit.</p>
+        <p class="he" lang="he"><strong>פרטיות (עברית):</strong> תורה היום אינה אוספת שום מידע אישי: אין חשבון, אין פרסומות, אין מעקב ואין אנליטיקה. המיקום (אם אושר, רק כשהאפליקציה פתוחה) נשאר במכשיר לחישוב זמנים, שבת וגובה ולמצפן לירושלים (שמות ערים באמצעות שירות Apple). ההגדרות וההתקדמות בלימוד נשמרות במכשיר ובחשבון ה-iCloud האישי שלך בלבד, הווידג׳טים והתזכורות מקומיים, הספרייה כולה לא מקוונת, ותמיכה התנדבותית עוברת אך ורק דרך Apple StoreKit.</p>
+      </div>
+    </section>
+
+    <section id="sources" aria-labelledby="sources-heading">
+      <h2 id="sources-heading" data-i18n="sourcesHeading">Sources</h2>
+      <p data-i18n="sourcesBody">Texts and editions come from open-licensed Jewish libraries — primarily Sefaria and its partner publishers (including the JPS 1985 and 1917 Tanakh, the William Davidson Talmud, Mishnah, Mishneh Torah, and classical commentaries) under their respective licenses. Where AI-assisted summaries or translations accompany texts without an existing open translation, review is ongoing; in case of any doubt, the original Hebrew text is authoritative.</p>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading" data-i18n="contactHeading">Contact</h2>
+      <p>
+        <span data-i18n="contactBody">A question, a text correction, or a feature idea: </span><a href="mailto:samuel.binisti@gmail.com">samuel.binisti@gmail.com</a>.
+      </p>
+      <p class="contact-secondary">
+        <span data-i18n="contactSupportLead">Torah Hayom is an independent project with no ads and no subscription. </span><a id="contact-support-link" href="soutenir.html?lang=en" data-i18n="contactSupportLink">Support Samuel ›</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <span data-i18n="footerMeta">Torah Hayom · Independent app by Samuel Binisti · Updated December 2026</span>
+    <span aria-hidden="true"> · </span>
+    <a id="footer-support-link" href="soutenir.html?lang=en" data-i18n="footerSupport">Support</a>
+  </footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const I18N = {
+    en: {
+      pageTitle: "Torah Hayom — Help, Support & Privacy Policy",
+      metaDescription: "Torah Hayom: daily Torah study, prayer, Halacha, and Zmanim offline in Hebrew, English, and French. Help, Privacy Policy, Sources, and Contact.",
+      navLabel: "Navigation",
+      langLabel: "Choose language",
+      quickNavLabel: "Page sections",
+      supportNavLabel: "Support",
+      kicker: "Torah Hayom · iPhone, iPad & Mac",
+      brand: "Torah Hayom",
+      titleSuffix: " — Help & Privacy",
+      lead: "Daily Torah study, prayer, Halacha, and Zmanim in Hebrew, English, and French — offline, with no ads, no subscription, and open access.",
+      pillHelp: "Help",
+      pillPrivacy: "Privacy Policy",
+      pillSources: "Sources",
+      pillContact: "Contact",
+      helpHref: "#support",
+      privacyHref: "#privacy",
+      colon: ": ",
+      helpHeading: "Help & Support",
+      helpTodayLabel: "Today",
+      helpTodayBody: "Hebrew date, interactive Zmanim sky (swipe to browse the day), Shabbat and holiday times, the current prayer service, and your daily study tracks.",
+      helpPrayLabel: "Pray",
+      helpPrayBody: "4 Nusachim (Sephardic, Ashkenazi, Chabad, and Rambam) selectable in Settings. Dynamic daily and seasonal additions appear automatically, and the Solo / Minyan toggle expands sections recited with a quorum. Includes English and French translations, phonetics, and a complete blessings guide.",
+      helpStudyLabel: "Study",
+      helpStudyBody: "Follow the daily schedules that fit your routine: Daily Halacha (adapted to your Nusach and the Jewish calendar), weekly Parasha, Daf Yomi, Daily Rambam, Mishnah Yomit, and more.",
+      helpLibraryLabel: "Library & Search",
+      helpLibraryBody: "Nearly 600 Jewish texts bundled directly inside the app — including 480+ books and 94,000+ commentaries in English via Sefaria — with cross-source links and fast offline full-text search.",
+      helpZmanimLabel: "Zmanim & Calendar",
+      helpZmanimBody: "Tap the location name to choose any city or use your current position (with elevation support) for accurate halachic times, Shabbat candle lighting and Havdalah, the Hebrew calendar, and the Jerusalem compass.",
+      helpWidgetsLabel: "4 Home Screen Widgets",
+      helpWidgetsBody: "Long-press your Home Screen › \"+\" › Torah Hayom to add Daily Halacha, Daily Zmanim, Torah & Mussar Quotes, or Tanakh Verse.",
+      privacyHeading: "Privacy Policy",
+      privacyIntro: "Torah Hayom collects zero personal data. No user account, no advertising, no trackers, and no analytics.",
+      privLocationLabel: "Location",
+      privLocationBody: "Used only while the app is open (and only if you grant permission) to compute local Zmanim and Shabbat times with elevation and to orient the Jerusalem compass. Your coordinates stay on your device. To display your city name or search for a city, the app uses Apple's geocoding service, which receives the position or search query under Apple's privacy policy.",
+      privSyncLabel: "Settings & Study Progress",
+      privSyncBody: "Your preferences, study tracks, reading progress, and personal dates are stored on your device. If iCloud is enabled, they sync privately through your own Apple iCloud account so you can access them on your other devices; Torah Hayom has no access to them.",
+      privWidgetsLabel: "Widgets & Local Reminders",
+      privWidgetsBody: "Widgets read your settings strictly on your device, and reminders are local notifications scheduled on your device without external servers. You can disable reminders at any time in Settings.",
+      privOfflineLabel: "Offline Library",
+      privOfflineBody: "All texts, commentaries, and search indexes are bundled inside the app. Reading and searching never contact any server.",
+      privTipsLabel: "Optional Voluntary Tips",
+      privTipsBody: "Optional voluntary tips are processed solely by Apple through StoreKit. Torah Hayom collects no payment details and no personal information.",
+      privDeleteLabel: "Data Deletion",
+      privDeleteBody: "Deleting the app erases all data stored on your device. To also remove iCloud sync data, turn off or delete Torah Hayom's data in iOS Settings › [Your Name] › iCloud.",
+      sourcesHeading: "Sources",
+      sourcesBody: "Texts and editions come from open-licensed Jewish libraries — primarily Sefaria and its partner publishers (including the JPS 1985 and 1917 Tanakh, the William Davidson Talmud, Mishnah, Mishneh Torah, and classical commentaries) under their respective licenses. Where AI-assisted summaries or translations accompany texts without an existing open translation, review is ongoing; in case of any doubt, the original Hebrew text is authoritative.",
+      contactHeading: "Contact",
+      contactBody: "A question, a text correction, or a feature idea: ",
+      contactSupportLead: "Torah Hayom is an independent project with no ads and no subscription. ",
+      contactSupportLink: "Support Samuel ›",
+      footerMeta: "Torah Hayom · Independent app by Samuel Binisti · Updated December 2026",
+      footerSupport: "Support"
+    },
+    fr: {
+      pageTitle: "Torah Hayom — Aide et confidentialité",
+      metaDescription: "Torah Hayom : l'étude, la prière, la halakha et les horaires du jour hors ligne en hébreu, français et anglais. Aide, confidentialité, sources et contact.",
+      navLabel: "Navigation",
+      langLabel: "Choisir la langue",
+      quickNavLabel: "Sections de la page",
+      supportNavLabel: "Soutenir",
+      kicker: "Torah Hayom · iPhone, iPad et Mac",
+      brand: "Torah Hayom",
+      titleSuffix: " — Aide et confidentialité",
+      lead: "L'étude, la prière, la halakha et les horaires du jour en hébreu, français et anglais — hors ligne, sans publicité, sans abonnement et en accès ouvert.",
+      pillHelp: "Aide",
+      pillPrivacy: "Confidentialité",
+      pillSources: "Sources",
+      pillContact: "Contact",
+      helpHref: "#aide",
+      privacyHref: "#confidentialite",
+      colon: " : ",
+      helpHeading: "Aide",
+      helpTodayLabel: "Aujourd'hui",
+      helpTodayBody: "la date hébraïque, le ciel interactif des horaires (glisse le doigt pour parcourir la journée), les horaires de Chabbat et des fêtes, l'office du moment et tes programmes d'étude du jour.",
+      helpPrayLabel: "Prier",
+      helpPrayBody: "4 noussa'him au choix dans les réglages (Séfarade, Ashkénaze, Habad et Rambam). Les ajouts du jour et des fêtes s'affichent automatiquement ; le basculeur Seul / Avec minyan déplie ce qui ne se dit qu'à dix. Traductions en français et en anglais, phonétique et guide complet des bénédictions inclus.",
+      helpStudyLabel: "Étudier",
+      helpStudyBody: "coche les programmes adaptés à ton rythme : Halakha du jour (selon ton noussa'h et le calendrier), Paracha de la semaine, Daf Yomi, Rambam quotidien, Michna Yomit et bien d'autres.",
+      helpLibraryLabel: "Bibliothèque et Recherche",
+      helpLibraryBody: "près de 600 livres embarqués directement dans l'app — dont plus de 480 ouvrages et 94 000 commentaires en anglais via Sefaria — avec les liens entre les sources et une recherche intégrale rapide hors ligne.",
+      helpZmanimLabel: "Horaires et Calendrier",
+      helpZmanimBody: "touche le nom du lieu pour choisir une ville ou utiliser ta position (avec prise en compte de l'altitude) afin d'obtenir les zmanim, l'entrée et la sortie de Chabbat, le calendrier hébraïque et la boussole vers Jérusalem.",
+      helpWidgetsLabel: "4 Widgets sur l'écran d'accueil",
+      helpWidgetsBody: "appui long sur l'écran d'accueil › « + » › Torah Hayom : Halakha du jour, Horaires du jour, Citations de Torah & Moussar ou Verset du Tanakh.",
+      privacyHeading: "Confidentialité",
+      privacyIntro: "Torah Hayom ne collecte aucune donnée personnelle. Aucun compte, aucune publicité, aucun traceur et aucune statistique.",
+      privLocationLabel: "Position",
+      privLocationBody: "utilisée uniquement lorsque l'app est ouverte (et seulement si tu l'autorises) pour calculer les horaires (zmanim, Chabbat) avec l'altitude et orienter la boussole vers Jérusalem. Tes coordonnées restent sur ton appareil. Pour afficher le nom de ta ville ou en rechercher une, l'app utilise le service de géocodage d'Apple, soumis à la politique de confidentialité d'Apple.",
+      privSyncLabel: "Réglages et étude",
+      privSyncBody: "tes préférences, programmes d'étude, avancement et dates personnelles restent sur ton appareil. Si iCloud est activé, ils sont synchronisés en privé via ton propre compte iCloud pour les retrouver sur tes autres appareils : Torah Hayom n'y a aucun accès.",
+      privWidgetsLabel: "Widgets et rappels locaux",
+      privWidgetsBody: "les widgets lisent tes réglages uniquement sur ton appareil, et les rappels sont des notifications locales programmées sur ton appareil sans serveur externe. Tu peux les désactiver à tout moment dans les réglages.",
+      privOfflineLabel: "Bibliothèque hors ligne",
+      privOfflineBody: "tous les textes, commentaires et index de recherche sont inclus dans l'app : la lecture et la recherche ne contactent aucun serveur.",
+      privTipsLabel: "Soutien volontaire facultatif",
+      privTipsBody: "les gestes de soutien volontaires sont traités uniquement par Apple via StoreKit. Torah Hayom ne collecte aucune donnée de paiement ni aucune donnée personnelle.",
+      privDeleteLabel: "Suppression des données",
+      privDeleteBody: "supprimer l'app efface toutes les données stockées sur ton appareil. Pour effacer aussi la synchronisation iCloud, désactive ou supprime les données de Torah Hayom dans Réglages › [Ton nom] › iCloud.",
+      sourcesHeading: "Sources",
+      sourcesBody: "Les textes et éditions proviennent de bibliothèques sous licences ouvertes — principalement Sefaria et ses éditeurs partenaires (dont le Tanakh JPS 1985 et 1917, le Talmud William Davidson, la Michna, le Michné Torah et les commentaires classiques) sous leurs licences respectives. Lorsque des résumés ou traductions assistés par intelligence artificielle accompagnent un texte sans traduction ouverte existante, la relecture est continue : en cas de doute, le texte hébreu original fait foi.",
+      contactHeading: "Contact",
+      contactBody: "Une question, une erreur dans un texte ou une idée : ",
+      contactSupportLead: "Torah Hayom est un projet indépendant, sans publicité et sans abonnement. ",
+      contactSupportLink: "Soutenir Samuel ›",
+      footerMeta: "Torah Hayom · Application indépendante par Samuel Binisti · Mise à jour décembre 2026",
+      footerSupport: "Soutenir"
+    },
+    he: {
+      pageTitle: "תורה היום — עזרה ופרטיות",
+      metaDescription: "תורה היום: לימוד תורה, תפילה, הלכה יומית וזמני היום במצב לא מקוון בעברית, באנגלית ובצרפתית. עזרה, מדיניות פרטיות, מקורות ויצירת קשר.",
+      navLabel: "ניווט",
+      langLabel: "בחירת שפה",
+      quickNavLabel: "חלקי הדף",
+      supportNavLabel: "תמיכה",
+      kicker: "תורה היום · iPhone, iPad ו-Mac",
+      brand: "תורה היום",
+      titleSuffix: " — עזרה ופרטיות",
+      lead: "לימוד תורה, תפילה, הלכה יומית וזמני היום בעברית, באנגלית ובצרפתית — במצב לא מקוון, ללא פרסומות, ללא מנוי ובגישה פתוחה.",
+      pillHelp: "עזרה",
+      pillPrivacy: "מדיניות פרטיות",
+      pillSources: "מקורות",
+      pillContact: "יצירת קשר",
+      helpHref: "#support",
+      privacyHref: "#privacy",
+      colon: ": ",
+      helpHeading: "עזרה ותמיכה",
+      helpTodayLabel: "היום",
+      helpTodayBody: "התאריך העברי, שמי הזמנים האינטראקטיביים (החלקה למעבר לאורך היום), זמני שבת וחג, התפילה של השעה ומסלולי הלימוד היומיים שלך.",
+      helpPrayLabel: "תפילה",
+      helpPrayBody: "4 נוסחים לבחירה בהגדרות (ספרדי / עדות המזרח, אשכנז, חב״ד ורמב״ם). התוספות היומיות והעונתיות מופיעות אוטומטית, ומתג יחיד / במניין פותח קטעים הנאמרים במניין בלבד. כולל תרגומים לאנגלית ולצרפתית, תעתיק פונטי ומדריך ברכות מלא.",
+      helpStudyLabel: "לימוד",
+      helpStudyBody: "עקוב אחר מסלולי הלימוד היומיים שמתאימים לך: הלכה יומית (מותאמת לנוסח שלך וללוח השנה), פרשת השבוע, דף יומי, רמב״ם יומי, משנה יומית ועוד.",
+      helpLibraryLabel: "ספרייה וחיפוש",
+      helpLibraryBody: "קרוב ל-600 ספרי קודש שמורים ישירות בתוך האפליקציה — כולל למעלה מ-480 ספרים ו-94,000 פירושים באנגלית מבית Sefaria — עם קישורים בין המקורות וחיפוש טקסט מלא ומהיר ללא חיבור לאינטרנט.",
+      helpZmanimLabel: "זמנים ולוח שנה",
+      helpZmanimBody: "לחץ על שם המיקום כדי לבחור עיר או להשתמש במיקום הנוכחי שלך (כולל חישוב גובה) לזמני היום, הדלקת נרות והבדלה, לוח השנה העברי ומצפן לכיוון ירושלים.",
+      helpWidgetsLabel: "4 ווידג׳טים למסך הבית",
+      helpWidgetsBody: "לחיצה ארוכה על מסך הבית › «+» › תורה היום להוספת הלכה יומית, זמני היום, ציטוטי תורה ומוסר או פסוק מהתנ״ך.",
+      privacyHeading: "מדיניות פרטיות",
+      privacyIntro: "תורה היום אינה אוספת שום מידע אישי. אין חשבון משתמש, אין פרסומות, אין כלי מעקב ואין אנליטיקה.",
+      privLocationLabel: "מיקום",
+      privLocationBody: "משמש רק בזמן שהאפליקציה פתוחה (ורק אם אישרת זאת) לחישוב זמני היום ושבת כולל גובה ולכיוון המצפן לירושלים. נתוני המיקום נשארים במכשיר שלך. להצגת שם העיר או לחיפוש עיר, האפליקציה משתמשת בשירות הגיאוקודינג של Apple בהתאם למדיניות הפרטיות של Apple.",
+      privSyncLabel: "הגדרות והתקדמות בלימוד",
+      privSyncBody: "ההעדפות, מסלולי הלימוד, ההתקדמות והתאריכים האישיים שלך נשמרים במכשיר. אם iCloud מופעל, הם מסונכרנים באופן פרטי דרך חשבון ה-iCloud האישי שלך כדי שתוכל לגשת אליהם ממכשירים אחרים — לתורה היום אין כל גישה אליהם.",
+      privWidgetsLabel: "ווידג׳טים ותזכורות מקומיות",
+      privWidgetsBody: "הווידג׳טים קוראים את ההגדרות אך ורק במכשיר שלך, והתזכורות הן התראות מקומיות המתוזמנות במכשיר ללא שרתים חיצוניים. ניתן לכבות אותן בכל עת בהגדרות.",
+      privOfflineLabel: "ספרייה לא מקוונת",
+      privOfflineBody: "כל הטקסטים, הפירושים ומדד החיפוש כלולים בתוך האפליקציה. הקריאה והחיפוש אינם יוצרים קשר עם שום שרת.",
+      privTipsLabel: "תמיכה התנדבותית אופציונלית",
+      privTipsBody: "תמיכה מרצון מעובדת אך ורק על ידי Apple באמצעות StoreKit. תורה היום אינה אוספת פרטי תשלום או כל מידע אישי.",
+      privDeleteLabel: "מחיקת נתונים",
+      privDeleteBody: "מחיקת האפליקציה מוחקת את כל הנתונים השמורים במכשיר. כדי למחוק גם את נתוני הסנכרון ב-iCloud, כבה או מחק את נתוני תורה היום בהגדרות › [השם שלך] › iCloud.",
+      sourcesHeading: "מקורות",
+      sourcesBody: "הטקסטים והמהדורות מגיעים מספריות תורניות ברישיון פתוח — בעיקר Sefaria ושותפיה (כולל תנ״ך JPS 1985 ו-1917, תלמוד מהדורת William Davidson, משנה, משנה תורה ופרשנים קלאסיים) תחת רישיונותיהם בהתאמה. במקומות שבהם מוצגים סיכומים או תרגומים בסיוע בינה מלאכותית לטקסטים ללא תרגום פתוח קיים, ההגהה מתמשכת; בכל מקרה של ספק, הנוסח העברי המקורי הוא הקובע.",
+      contactHeading: "יצירת קשר",
+      contactBody: "שאלה, תיקון טקסט או הצעה לשיפור: ",
+      contactSupportLead: "תורה היום היא אפליקציה עצמאית ללא פרסומות וללא מנוי. ",
+      contactSupportLink: "לתמוך בשמואל ‹",
+      footerMeta: "תורה היום · אפליקציה עצמאית מאת שמואל בניסטי · עודכן בדצמבר 2026",
+      footerSupport: "תמיכה"
+    }
+  };
+
+  const root = document.documentElement;
+  const metaDesc = document.querySelector('meta[name="description"]');
+  const topbarNav = document.getElementById("topbar-nav");
+  const langSwitch = document.getElementById("lang-switch");
+  const quickNav = document.getElementById("quick-nav");
+  const langButtons = Array.from(document.querySelectorAll(".lang-btn"));
+  const supportPageLink = document.getElementById("support-page-link");
+  const contactSupportLink = document.getElementById("contact-support-link");
+  const footerSupportLink = document.getElementById("footer-support-link");
+  const pillHelp = document.getElementById("pill-help");
+  const pillPrivacy = document.getElementById("pill-privacy");
+  const staticSummary = document.getElementById("static-i18n-summary");
+
+  function normalizeLang(raw) {
+    const v = String(raw || "").trim().toLowerCase();
+    if (!v) return null;
+    if (v === "he" || v === "iw" || v.startsWith("he-") || v.startsWith("iw-")) return "he";
+    if (v === "fr" || v.startsWith("fr-")) return "fr";
+    if (v === "en" || v.startsWith("en-")) return "en";
+    return null;
+  }
+
+  function resolveInitialLang() {
+    const params = new URLSearchParams(window.location.search);
+
+    // 1. Explicit URL query ?lang=en|fr|he
+    const fromQuery = normalizeLang(params.get("lang"));
+    if (fromQuery) return fromQuery;
+
+    // 2 & 3. Hash anchor hint when no explicit ?lang=
+    const hash = String(window.location.hash || "").trim().toLowerCase();
+    if (hash === "#privacy" || hash === "#support" || hash === "#help") {
+      return "en";
+    }
+    if (hash === "#confidentialite" || hash === "#aide") {
+      return "fr";
+    }
+
+    // 4. Browser language (he/iw -> he, fr -> fr, otherwise en)
+    const navLangs = Array.isArray(navigator.languages) && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language || ""];
+    for (let i = 0; i < navLangs.length; i += 1) {
+      const candidate = normalizeLang(navLangs[i]);
+      if (candidate) return candidate;
+    }
+    return "en";
+  }
+
+  let currentLang = resolveInitialLang();
+
+  function applyLanguage(lang, updateUrl) {
+    currentLang = Object.prototype.hasOwnProperty.call(I18N, lang) ? lang : "en";
+    const dict = I18N[currentLang];
+
+    root.lang = currentLang;
+    root.dir = currentLang === "he" ? "rtl" : "ltr";
+    document.title = dict.pageTitle;
+    if (metaDesc) {
+      metaDesc.setAttribute("content", dict.metaDescription);
+    }
+
+    topbarNav.setAttribute("aria-label", dict.navLabel);
+    langSwitch.setAttribute("aria-label", dict.langLabel);
+    quickNav.setAttribute("aria-label", dict.quickNavLabel);
+
+    langButtons.forEach((btn) => {
+      btn.setAttribute("aria-pressed", btn.dataset.lang === currentLang ? "true" : "false");
+    });
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (key && typeof dict[key] === "string") {
+        el.textContent = dict[key];
+      }
+    });
+
+    const supportHref = `soutenir.html?lang=${currentLang}`;
+    supportPageLink.href = supportHref;
+    contactSupportLink.href = supportHref;
+    footerSupportLink.href = supportHref;
+    pillHelp.href = dict.helpHref;
+    pillPrivacy.href = dict.privacyHref;
+
+    if (staticSummary) {
+      staticSummary.hidden = true;
+    }
+
+    if (updateUrl && window.history && typeof window.history.replaceState === "function") {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", currentLang);
+        window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+      } catch (_) {
+        // Ignore on non-HTTP origins
+      }
+    }
+  }
+
+  langButtons.forEach((btn) => {
+    btn.addEventListener("click", () => applyLanguage(btn.dataset.lang, true));
+  });
+
+  applyLanguage(currentLang, false);
+
+  // Ensure initial anchor navigation aligns cleanly after language swap
+  if (window.location.hash && window.location.hash.length > 1) {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: "auto", block: "start" });
+    }
+  }
+})();
+</script>
 </body>
 </html>

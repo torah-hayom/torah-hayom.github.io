@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Soutenir Samuel · Torah Hayom</title>
-<meta name="description" content="Soutenir Samuel Binisti, créateur indépendant de Torah Hayom : application de Torah, de prière et de halakha 100 % gratuite et sans publicité.">
+<meta name="description" content="Support Samuel Binisti, independent creator of Torah Hayom: daily Torah, prayer, and Halacha app — no ads, no subscription, open access.">
 <style>
   :root {
     --bg: #f7f4ee;
@@ -191,18 +191,18 @@
     color: var(--gold);
   }
 
-  @media (max-width: 400px) {
+  @media (max-width: 430px) {
     .topbar-controls {
       gap: 6px;
     }
 
     .currency-btn {
       min-width: 28px;
-      padding: 4px 8px;
+      padding: 4px 7px;
     }
 
     .lang-btn {
-      padding: 4px 9px;
+      padding: 4px 8px;
     }
   }
 
@@ -996,7 +996,7 @@
     line-height: 1.5;
   }
 
-  .free-reminder {
+  .open-reminder {
     margin: 18px 0 0;
     padding-top: 14px;
     border-top: 1px solid var(--line);
@@ -1048,7 +1048,7 @@
 <body>
 <div class="page">
   <nav class="topbar" id="topbar-nav" aria-label="Navigation">
-    <a class="back-link" href="./">
+    <a class="back-link" id="back-link" href="./">
       <svg class="icon-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M15 18l-6-6 6-6"/>
       </svg>
@@ -1063,7 +1063,8 @@
       </div>
 
       <div class="lang-switch" id="lang-switch" role="group" aria-label="Choisir la langue">
-        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="true" lang="fr">FR</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
         <button type="button" class="lang-btn" data-lang="he" aria-pressed="false" lang="he">עברית</button>
       </div>
     </div>
@@ -1083,7 +1084,7 @@
       <p class="kicker" data-i18n="kicker">Samuel Binisti · Créateur de Torah Hayom</p>
       <h1 data-i18n="title">Soutenir Samuel</h1>
       <div class="intro">
-        <p data-i18n="intro1">Salut, je développe Torah Hayom seul sur mon temps libre, c'est 100 % gratuit et sans pub.</p>
+        <p data-i18n="intro1">Salut, je développe Torah Hayom seul sur mon temps libre : sans pub, sans abonnement et ouverte à tous.</p>
         <p data-i18n="intro2">Si tu apprécies l'application, tu peux m'aider pour les frais Apple et les prochains ajouts.</p>
       </div>
     </header>
@@ -1331,8 +1332,8 @@
             </svg>
           </span>
           <div>
-            <strong data-i18n="useDevTitle">Frais Apple &amp; Google</strong>
-            <span data-i18n="useDevSub">Les comptes développeur indispensables pour garder l'app en ligne sur iPhone, Mac et Android.</span>
+            <strong data-i18n="useDevTitle">Frais Apple</strong>
+            <span data-i18n="useDevSub">Le compte développeur annuel indispensable pour garder l'app en ligne sur iPhone, iPad et Mac.</span>
           </div>
         </li>
         <li class="transparency-item">
@@ -1359,16 +1360,16 @@
           </span>
           <div>
             <strong data-i18n="useTransTitle">Encore plus de livres et de traductions</strong>
-            <span data-i18n="useTransSub">Ajouter de nouveaux textes, relire et améliorer les traductions françaises petit à petit.</span>
+            <span data-i18n="useTransSub">Ajouter de nouveaux textes, relire et améliorer les traductions françaises et anglaises petit à petit.</span>
           </div>
         </li>
       </ul>
-      <p class="free-reminder" data-i18n="freeReminder">Zéro obligation : Torah Hayom reste 100 % gratuite, sans pub et ouverte à tous. Samuel Binisti</p>
+      <p class="open-reminder" data-i18n="openReminder">Zéro obligation : Torah Hayom reste sans pub, sans abonnement et ouverte à tous. Samuel Binisti</p>
     </section>
   </main>
 
   <footer>
-    <a href="./" data-i18n="footerHelp">Aide et confidentialité</a>
+    <a id="footer-help-link" href="./" data-i18n="footerHelp">Aide et confidentialité</a>
     <span aria-hidden="true"> · </span>
     <span data-i18n="footerMeta">Torah Hayom · Samuel Binisti</span>
   </footer>
@@ -1478,7 +1479,7 @@
       backLabel: "Torah Hayom",
       kicker: "Samuel Binisti · Créateur de Torah Hayom",
       title: "Soutenir Samuel",
-      intro1: "Salut, je développe Torah Hayom seul sur mon temps libre, c'est 100 % gratuit et sans pub.",
+      intro1: "Salut, je développe Torah Hayom seul sur mon temps libre : sans pub, sans abonnement et ouverte à tous.",
       intro2: "Si tu apprécies l'application, tu peux m'aider pour les frais Apple et les prochains ajouts.",
       tiersHeading: "Choisis ce qui te fait plaisir",
       tierStudyTitle: "Un bon coup de boost",
@@ -1534,19 +1535,98 @@
       suggestBody: (topicLabel) =>
         `Salut Samuel,\n\nJ'aimerais te proposer un ajout prioritaire pour Torah Hayom (${topicLabel}) :\n\n- Détail : \n\nMerci beaucoup !`,
       transparencyTitle: "Où part concrètement ton coup de pouce ?",
-      useDevTitle: "Frais Apple & Google",
-      useDevSub: "Les comptes développeur indispensables pour garder l'app en ligne sur iPhone, Mac et Android.",
+      useDevTitle: "Frais Apple",
+      useDevSub: "Le compte développeur annuel indispensable pour garder l'app en ligne sur iPhone, iPad et Mac.",
       useLibTitle: "600 livres dans ta poche, hors ligne",
       useLibSub: "Les soirées de code pour faire tourner la bibliothèque, les liens entre sources, les zmanim et la recherche rapide sans serveur.",
       useTransTitle: "Encore plus de livres et de traductions",
-      useTransSub: "Ajouter de nouveaux textes, relire et améliorer les traductions françaises petit à petit.",
-      freeReminder: "Zéro obligation : Torah Hayom reste 100 % gratuite, sans pub et ouverte à tous. Samuel Binisti",
+      useTransSub: "Ajouter de nouveaux textes, relire et améliorer les traductions françaises et anglaises petit à petit.",
+      openReminder: "Zéro obligation : Torah Hayom reste sans pub, sans abonnement et ouverte à tous. Samuel Binisti",
       footerHelp: "Aide et confidentialité",
       footerMeta: "Torah Hayom · Samuel Binisti",
       mailSubject: (tierLabel, amountLabel, currencyCode) =>
         `Soutenir Samuel · ${tierLabel} · ${amountLabel} (${currencyCode})`,
       mailBody: (tierLabel, amountLabel, currencyCode) =>
         `Salut Samuel,\n\nJe voulais te soutenir pour Torah Hayom (${tierLabel}, ${amountLabel} ${currencyCode}). Préviens-moi dès que le paiement en ligne est prêt !\n\nMerci pour l'app !`
+    },
+    en: {
+      pageTitle: "Support Samuel · Torah Hayom",
+      navLabel: "Navigation",
+      currencyLabel: "Choose currency",
+      currencyNames: { EUR: "Euro (€)", ILS: "Shekel (₪)", USD: "US Dollar ($)" },
+      langLabel: "Choose language",
+      backLabel: "Torah Hayom",
+      kicker: "Samuel Binisti · Creator of Torah Hayom",
+      title: "Support Samuel",
+      intro1: "Hi, I build Torah Hayom on my own in my spare time — no ads, no subscription, open to everyone.",
+      intro2: "If you enjoy the app, you can help cover Apple developer fees and upcoming additions.",
+      tiersHeading: "Choose what feels right",
+      tierStudyTitle: "A real boost",
+      tierSuggested: "Suggested",
+      tierStudySub: "Helps cover Apple fees and late-night coding",
+      tierPatronTitle: "You're a legend",
+      tierPatronSub: "Thank you so much — you keep this project going!",
+      tierCustomTitle: "Choose your amount",
+      tierCustomBadge: "Custom",
+      tierCustomSub: "Pick the exact amount you'd like to give",
+      customInputLabel: {
+        EUR: "Custom amount in euros",
+        ILS: "Custom amount in shekels",
+        USD: "Custom amount in dollars"
+      },
+      customDecLabel: "Decrease amount",
+      customIncLabel: "Increase amount",
+      quickAmountsLabel: "Quick amounts",
+      chaiLabel: "Chai",
+      hintParts: { prefix: "Between ", mid: " and ", suffix: "" },
+      errorParts: { prefix: "Enter an amount between ", mid: " and ", suffix: "." },
+      reactionTiny: "Even a small gesture puts a big smile on my face all evening!",
+      reactionCoffee: "Perfect for a great coffee while coding late at night!",
+      reactionBoost: "Awesome! That covers a solid chunk of the Apple developer fees.",
+      reactionChai1: "Chai! Beracha vehatzlacha — you're amazing!",
+      reactionChai2: "Double Chai! Beracha vehatzlacha — Toda raba from the heart!",
+      reactionChaiMany: (mult) => `${mult}× Chai! Beracha vehatzlacha — you're a true legend!`,
+      reaction26One: "26! Beracha vehatzlacha — thank you from the bottom of my heart!",
+      reaction26Two: "2× 26! Beracha vehatzlacha — Toda raba from the heart!",
+      reaction26Many: (mult) => `${mult}× 26! Beracha vehatzlacha — you're a true legend!`,
+      reactionGenerous: "Wow, thank you! That directly speeds up new books and translations.",
+      reactionLegend: "Unbelievable generosity — Toda raba from the bottom of my heart!",
+      ctaVerb: "Support Samuel",
+      ctaInvalid: "Choose an amount",
+      ctaNote: "Optional one-time gesture · no account required",
+      quickShare: "Share Torah Hayom",
+      copied: "Link copied",
+      fallbackTitle: "Online checkout is coming very soon!",
+      fallbackText: "Thank you so much for wanting to support the project! I'm wiring up online checkout on this page right now. In the meantime, you can message me in one tap or share Torah Hayom with friends — it already helps tremendously.",
+      emailBtn: "Write to Samuel",
+      copyLinkBtn: "Copy Torah Hayom link",
+      suggestTitle: "A book or idea you'd like added?",
+      suggestText: "And if you chip in, write to me directly to request a book, commentary, Siddur addition, or improvement in priority.",
+      suggestGroupLabel: "Suggestion topic",
+      topicBook: "Book",
+      topicCommentary: "Commentary",
+      topicTranslation: "Translation",
+      topicSiddur: "Siddur",
+      topicIdea: "Idea / Bug",
+      suggestBtn: "Suggest an addition to Samuel",
+      suggestSubject: (topicLabel) =>
+        `[Torah Hayom · Support] ${topicLabel}`,
+      suggestBody: (topicLabel) =>
+        `Hi Samuel,\n\nI'd love to suggest a priority addition for Torah Hayom (${topicLabel}):\n\n- Details: \n\nThank you so much!`,
+      transparencyTitle: "Where does your support go?",
+      useDevTitle: "Apple Developer fees",
+      useDevSub: "Annual developer program fees to keep the app live on iPhone, iPad, and Mac.",
+      useLibTitle: "Nearly 600 books in your pocket, offline",
+      useLibSub: "Late-night coding to power the offline library, cross-source links, Zmanim, and instant search without servers.",
+      useTransTitle: "More books and better translations",
+      useTransSub: "Adding new texts and continuously reviewing and improving English and French translations.",
+      openReminder: "Zero obligation: Torah Hayom stays open to everyone, with no ads and no subscription. Samuel Binisti",
+      footerHelp: "Help & Privacy",
+      footerMeta: "Torah Hayom · Samuel Binisti",
+      mailSubject: (tierLabel, amountLabel, currencyCode) =>
+        `Support Samuel · ${tierLabel} · ${amountLabel} (${currencyCode})`,
+      mailBody: (tierLabel, amountLabel, currencyCode) =>
+        `Hi Samuel,\n\nI wanted to support Torah Hayom (${tierLabel}, ${amountLabel} ${currencyCode}). Let me know as soon as online checkout is live!\n\nThank you for the app!`
     },
     he: {
       pageTitle: "לתמוך בשמואל · תורה היום",
@@ -1557,7 +1637,7 @@
       backLabel: "תורה היום",
       kicker: "שמואל בניסטי · יוצר תורה היום",
       title: "לתמוך בשמואל",
-      intro1: "היי, אני מפתח את תורה היום לבד בזמן הפנוי שלי, הכול 100% בחינם ובלי פרסומות.",
+      intro1: "היי, אני מפתח את תורה היום לבד בזמן הפנוי שלי — ללא פרסומות, ללא מנוי ופתוחה לכולם.",
       intro2: "אם אתה נהנה מהאפליקציה, אפשר לעזור לי עם העלויות של אפל והתוספות הבאות.",
       tiersHeading: "בחר מה שבא לך",
       tierStudyTitle: "דחיפה כיפית",
@@ -1613,13 +1693,13 @@
       suggestBody: (topicLabel) =>
         `היי שמואל,\n\nאשמח להציע תוספת בעדיפות עבור תורה היום (${topicLabel}):\n\n- פרטים: \n\nתודה רבה!`,
       transparencyTitle: "לאן הולכת התמיכה שלך?",
-      useDevTitle: "חשבונות מפתח ב-Apple וב-Google",
-      useDevSub: "העלויות השנתיות כדי לשמור את האפליקציה באוויר ב-iPhone, ב-Mac וב-Android.",
+      useDevTitle: "חשבון המפתח של Apple",
+      useDevSub: "העלויות השנתיות כדי לשמור את האפליקציה זמינה ב-iPhone, ב-iPad וב-Mac.",
       useLibTitle: "600 ספרים בכיס, לגמרי אופליין",
       useLibSub: "שעות הקוד כדי שהספרייה, הקישורים בין המקורות, הזמנים והחיפוש המהיר יעבדו בלי שום שרת.",
       useTransTitle: "עוד ספרים ועוד תרגומים",
-      useTransSub: "להוסיף ספרים חדשים ולהמשיך לשפר ולהגיה את התרגומים לצרפתית לאט-לאט.",
-      freeReminder: "אין שום חובה: תורה היום נשארת 100% בחינם, בלי פרסומות ופתוחה לכולם. שמואל בניסטי",
+      useTransSub: "להוסיף ספרים חדשים ולהמשיך לשפר ולהגיה את התרגומים לאנגלית ולצרפתית לאט-לאט.",
+      openReminder: "אין שום חובה: תורה היום נשארת ללא פרסומות, ללא מנוי ופתוחה לכולם. שמואל בניסטי",
       footerHelp: "עזרה ופרטיות",
       footerMeta: "תורה היום · שמואל בניסטי",
       mailSubject: (tierLabel, amountLabel, currencyCode) =>
@@ -1631,6 +1711,8 @@
 
   const root = document.documentElement;
   const topbarNav = document.getElementById("topbar-nav");
+  const backLink = document.getElementById("back-link");
+  const footerHelpLink = document.getElementById("footer-help-link");
   const currencySwitch = document.getElementById("currency-switch");
   const currencyButtons = Array.from(document.querySelectorAll(".currency-btn"));
   const langSwitch = document.getElementById("lang-switch");
@@ -1666,9 +1748,27 @@
 
   const params = new URLSearchParams(window.location.search);
 
+  function normalizeLang(raw) {
+    const v = String(raw || "").trim().toLowerCase();
+    if (!v) return null;
+    if (v === "he" || v === "iw" || v.startsWith("he-") || v.startsWith("iw-")) return "he";
+    if (v === "fr" || v.startsWith("fr-")) return "fr";
+    if (v === "en" || v.startsWith("en-")) return "en";
+    return null;
+  }
+
   function parseInitialLang() {
-    const raw = (params.get("lang") || "").trim().toLowerCase();
-    return raw === "he" || raw === "iw" || raw.startsWith("he-") ? "he" : "fr";
+    const fromParam = normalizeLang(params.get("lang"));
+    if (fromParam) return fromParam;
+
+    const navLangs = Array.isArray(navigator.languages) && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language || ""];
+    for (let i = 0; i < navLangs.length; i += 1) {
+      const detected = normalizeLang(navLangs[i]);
+      if (detected) return detected;
+    }
+    return "en";
   }
 
   function normalizeCurrencyCode(raw) {
@@ -1678,11 +1778,16 @@
   }
 
   function parseInitialCurrency(initialLang) {
-    // 1. Paramètre URL ?currency=ILS|EUR|USD (envoyé par Android)
+    // 1. Paramètre URL ?currency=ILS|EUR|USD (optionnel)
     const fromParam = normalizeCurrencyCode(params.get("currency"));
     if (fromParam) return fromParam;
 
-    // 2. Fuseau horaire navigateur via Intl
+    // 2. En anglais, devise par défaut USD ($)
+    if (initialLang === "en") {
+      return "USD";
+    }
+
+    // 3. Fuseau horaire navigateur via Intl
     let tz = "";
     try {
       tz = String(Intl.DateTimeFormat().resolvedOptions().timeZone || "").trim();
@@ -2098,8 +2203,8 @@
     }
   }
 
-  function applyLanguage(lang) {
-    currentLang = lang === "he" ? "he" : "fr";
+  function applyLanguage(lang, updateUrl) {
+    currentLang = Object.prototype.hasOwnProperty.call(I18N, lang) ? lang : "en";
     const dict = I18N[currentLang];
 
     root.lang = currentLang;
@@ -2112,6 +2217,10 @@
     customIncBtn.setAttribute("aria-label", dict.customIncLabel);
     amountChipsGroup.setAttribute("aria-label", dict.quickAmountsLabel);
     topicChipsGroup.setAttribute("aria-label", dict.suggestGroupLabel);
+
+    const backUrl = `./?lang=${currentLang}`;
+    if (backLink) backLink.href = backUrl;
+    if (footerHelpLink) footerHelpLink.href = backUrl;
 
     currencyButtons.forEach((btn) => {
       const code = btn.dataset.currency;
@@ -2140,6 +2249,16 @@
     renderAmountChips();
     updateCtaAndCustomPreview();
     updateSuggestMailto();
+
+    if (updateUrl && window.history && typeof window.history.replaceState === "function") {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", currentLang);
+        window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+      } catch (_) {
+        // Ignore on non-HTTP origins
+      }
+    }
   }
 
   function selectTier(tier, focusCustomInput) {
@@ -2192,7 +2311,7 @@
   });
 
   langButtons.forEach((btn) => {
-    btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    btn.addEventListener("click", () => applyLanguage(btn.dataset.lang, true));
   });
 
   tierButtons.forEach((btn, idx) => {
@@ -2308,7 +2427,7 @@
 
   // Initial render
   applyCurrency(currentCurrency, false);
-  applyLanguage(currentLang);
+  applyLanguage(currentLang, false);
   selectTier(selectedTier, false);
   selectSuggestTopic(selectedTopic);
 })();
