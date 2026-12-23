@@ -4,8 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="apple-itunes-app" content="app-id=6821950880">
 <title>Torah Hayom — Help, Support &amp; Privacy Policy</title>
-<meta name="description" content="Torah Hayom: daily Torah study, prayer, Halacha, and Zmanim offline in Hebrew, English, and French. Help, Privacy Policy, Sources, and Contact.">
+<meta name="description" content="Torah Hayom: daily Torah study, prayer (4 Nusachim), Halacha, Zmanim, and nearly 600 Jewish texts offline in Hebrew, English, and French — free and ad-free on iPhone &amp; Android.">
+<link rel="canonical" href="https://torah-hayom.github.io/">
+<meta property="og:title" content="Torah Hayom — Daily Torah Study, Siddur, Halacha &amp; Zmanim">
+<meta property="og:description" content="Daily Torah study, prayer (4 Nusachim), Halacha, Zmanim, and nearly 600 Jewish texts offline in Hebrew, English, and French — free and ad-free on iPhone &amp; Android.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://torah-hayom.github.io/">
+<meta property="og:image" content="https://torah-hayom.github.io/developer-avatar.jpg">
+<meta property="og:site_name" content="Torah Hayom">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Torah Hayom — Daily Torah Study, Siddur, Halacha &amp; Zmanim">
+<meta name="twitter:description" content="Daily Torah study, prayer (4 Nusachim), Halacha, Zmanim, and nearly 600 Jewish texts offline on iPhone &amp; Android — free, no ads, no subscription.">
+<meta name="twitter:image" content="https://torah-hayom.github.io/developer-avatar.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Torah Hayom",
+  "alternateName": ["תורה היום", "Torah Ayom"],
+  "applicationCategory": "ReferenceApplication",
+  "operatingSystem": "iOS, Android",
+  "inLanguage": ["fr", "en", "he"],
+  "isAccessibleForFree": true,
+  "url": "https://torah-hayom.github.io/",
+  "downloadUrl": [
+    "https://apps.apple.com/app/id6821950880",
+    "https://play.google.com/store/apps/details?id=com.samuelbinisti.torahayom"
+  ],
+  "installUrl": [
+    "https://apps.apple.com/app/id6821950880",
+    "https://play.google.com/store/apps/details?id=com.samuelbinisti.torahayom"
+  ],
+  "sameAs": [
+    "https://apps.apple.com/app/id6821950880",
+    "https://play.google.com/store/apps/details?id=com.samuelbinisti.torahayom"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Samuel Binisti",
+    "email": "mailto:samuel.binisti@gmail.com"
+  },
+  "description": "Daily Torah study, prayer (4 Nusachim), Halacha, Zmanim, and nearly 600 Jewish texts offline in Hebrew, English, and French — free and ad-free on iPhone and Android."
+}
+</script>
 <style>
   :root {
     --bg: #f7f4ee;
@@ -18,6 +67,10 @@
     --gold-ring: #c69f4f;
     --gold-soft: rgba(168, 130, 63, 0.13);
     --line: #e6e1d6;
+    --store-bg: #161922;
+    --store-bg-hover: #242938;
+    --store-fg: #ffffff;
+    --store-border: #161922;
     --shadow: 0 1px 2px rgba(26, 29, 38, 0.04), 0 8px 24px rgba(26, 29, 38, 0.045);
     --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
     --font-serif: ui-serif, "New York", "Iowan Old Style", Georgia, "Times New Roman", serif;
@@ -35,6 +88,10 @@
       --gold-ring: #d4b06a;
       --gold-soft: rgba(230, 196, 125, 0.14);
       --line: #283048;
+      --store-bg: #eceef3;
+      --store-bg-hover: #ffffff;
+      --store-fg: #121521;
+      --store-border: #eceef3;
       --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 28px rgba(0, 0, 0, 0.28);
     }
   }
@@ -101,30 +158,22 @@
     margin-bottom: 26px;
   }
 
-  .support-link {
+  .brand-mark {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    min-height: 38px;
-    padding: 6px 13px;
-    border-radius: 999px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    color: var(--gold);
+    gap: 8px;
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
     text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
   }
 
-  .support-link:hover {
-    border-color: var(--gold-ring);
-    background: var(--gold-soft);
-  }
-
-  .support-link svg {
-    width: 15px;
-    height: 15px;
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-ring), var(--gold));
     flex-shrink: 0;
   }
 
@@ -197,6 +246,68 @@
     color: var(--muted);
     margin: 0;
     max-width: 60ch;
+  }
+
+  /* Official Store Download Badges */
+  .store-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .store-badges-centered {
+    justify-content: center;
+    margin-top: 0;
+    margin-bottom: 18px;
+  }
+
+  .store-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 8px 16px;
+    border-radius: 13px;
+    background: var(--store-bg);
+    color: var(--store-fg);
+    border: 1px solid var(--store-border);
+    text-decoration: none;
+    transition: background-color 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
+  }
+
+  .store-badge:hover {
+    background: var(--store-bg-hover);
+    color: var(--store-fg);
+  }
+
+  .store-badge:active {
+    transform: scale(0.985);
+  }
+
+  .store-badge svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
+  .store-badge-copy {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    text-align: start;
+  }
+
+  .store-badge-kicker {
+    font-size: 10.5px;
+    font-weight: 500;
+    opacity: 0.85;
+  }
+
+  .store-badge-name {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
   }
 
   .quick-nav {
@@ -332,11 +443,11 @@
     line-height: 1.6;
   }
 
-  footer a {
+  footer a.footer-link {
     color: var(--muted);
   }
 
-  footer a:hover {
+  footer a.footer-link:hover {
     color: var(--accent);
   }
 
@@ -356,11 +467,9 @@
 <body>
 <div class="page">
   <nav class="topbar" id="topbar-nav" aria-label="Navigation">
-    <a class="support-link" id="support-page-link" href="soutenir.html?lang=en">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-      </svg>
-      <span data-i18n="supportNavLabel">Support</span>
+    <a class="brand-mark" href="#top" id="top">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span data-i18n="brand">Torah Hayom</span>
     </a>
 
     <div class="lang-switch" id="lang-switch" role="group" aria-label="Choose language">
@@ -372,11 +481,32 @@
 
   <main>
     <header>
-      <p class="kicker" data-i18n="kicker">Torah Hayom · iPhone, iPad &amp; Mac</p>
+      <p class="kicker" data-i18n="kicker">Torah Hayom · iPhone &amp; Android</p>
       <h1>
         <span class="brand" data-i18n="brand">Torah Hayom</span><span data-i18n="titleSuffix"> — Help &amp; Privacy</span>
       </h1>
       <p class="lead" data-i18n="lead">Daily Torah study, prayer, Halacha, and Zmanim in Hebrew, English, and French — offline, with no ads, no subscription, and open access.</p>
+
+      <div class="store-badges" role="group" aria-label="Download Torah Hayom" data-i18n-aria="storeBadgesAria">
+        <a class="store-badge" href="https://apps.apple.com/app/id6821950880" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.96 1.07.08 2.16-.52 2.83-1.33Z"/>
+          </svg>
+          <span class="store-badge-copy">
+            <span class="store-badge-kicker" data-i18n="appStoreKicker">Download on the</span>
+            <span class="store-badge-name" data-i18n="appStoreName">App Store</span>
+          </span>
+        </a>
+        <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.samuelbinisti.torahayom" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3.609 1.814L13.792 12 3.61 22.186a1.78 1.78 0 0 1-.61-1.34V3.154c0-.53.23-.998.609-1.34zm11.244 11.244l2.742 2.742-11.23 6.382 8.488-9.124zm3.822-3.822l2.14 1.216c.914.52.914 1.576 0 2.096l-2.14 1.216-2.99-2.264 2.99-2.264zM6.365 1.818l11.23 6.382-2.742 2.742-8.488-9.124z"/>
+          </svg>
+          <span class="store-badge-copy">
+            <span class="store-badge-kicker" data-i18n="playStoreKicker">Get it on</span>
+            <span class="store-badge-name" data-i18n="playStoreName">Google Play</span>
+          </span>
+        </a>
+      </div>
 
       <nav class="quick-nav" id="quick-nav" aria-label="Page sections">
         <a class="quick-pill" id="pill-help" href="#support" data-i18n="pillHelp">Help</a>
@@ -407,7 +537,7 @@
           <strong data-i18n="helpZmanimLabel">Zmanim &amp; Calendar</strong><span data-i18n="colon">: </span><span data-i18n="helpZmanimBody">Tap the location name to choose any city or use your current position (with elevation support) for accurate halachic times, Shabbat candle lighting and Havdalah, the Hebrew calendar, and the Jerusalem compass.</span>
         </li>
         <li>
-          <strong data-i18n="helpWidgetsLabel">4 Home Screen Widgets</strong><span data-i18n="colon">: </span><span data-i18n="helpWidgetsBody">Long-press your Home Screen › "+" › Torah Hayom to add Daily Halacha, Daily Zmanim, Torah &amp; Mussar Quotes, or Tanakh Verse.</span>
+          <strong data-i18n="helpWidgetsLabel">4 Home Screen Widgets</strong><span data-i18n="colon">: </span><span data-i18n="helpWidgetsBody">Available on both iPhone and Android: long-press your Home Screen to add Daily Halacha, Daily Zmanim, Torah &amp; Mussar Quotes, or Tanakh Verse.</span>
         </li>
       </ul>
     </section>
@@ -415,37 +545,37 @@
     <section id="confidentialite" aria-labelledby="privacy-heading">
       <span id="privacy" class="anchor-alias" aria-hidden="true"></span>
       <h2 id="privacy-heading" data-i18n="privacyHeading">Privacy Policy</h2>
-      <p class="privacy-highlight" data-i18n="privacyIntro">Torah Hayom collects zero personal data. No user account, no advertising, no trackers, and no analytics.</p>
+      <p class="privacy-highlight" data-i18n="privacyIntro">Torah Hayom collects zero personal data on iPhone and Android. No user account, no advertising, no trackers, and no analytics.</p>
       <ul>
         <li>
-          <strong data-i18n="privLocationLabel">Location</strong><span data-i18n="colon">: </span><span data-i18n="privLocationBody">Used only while the app is open (and only if you grant permission) to compute local Zmanim and Shabbat times with elevation and to orient the Jerusalem compass. Your coordinates stay on your device. To display your city name or search for a city, the app uses Apple's geocoding service, which receives the position or search query under Apple's privacy policy.</span>
+          <strong data-i18n="privLocationLabel">Location (iOS &amp; Android)</strong><span data-i18n="colon">: </span><span data-i18n="privLocationBody">Used solely while the app is open (and only if you grant permission) to compute local solar Zmanim and Shabbat times with elevation and orient the Jerusalem compass. On iOS, Apple CoreLocation computes solar times locally and never transmits your coordinates to any third party; city name resolution uses Apple Geocoder on demand under Apple's privacy policy. On Android, foreground-only location is used locally without background location access (no ACCESS_BACKGROUND_LOCATION); city name resolution uses Android's Geocoder on demand under your platform provider's privacy policy.</span>
         </li>
         <li>
-          <strong data-i18n="privSyncLabel">Settings &amp; Study Progress</strong><span data-i18n="colon">: </span><span data-i18n="privSyncBody">Your preferences, study tracks, reading progress, and personal dates are stored on your device. If iCloud is enabled, they sync privately through your own Apple iCloud account so you can access them on your other devices; Torah Hayom has no access to them.</span>
+          <strong data-i18n="privSyncLabel">Settings, Preferences &amp; Study Progress</strong><span data-i18n="colon">: </span><span data-i18n="privSyncBody">Your preferences, study tracks, reading progress, and personal dates are stored locally on your device. On iOS, if iCloud is enabled, they sync privately through your own Apple iCloud Key-Value Store; Torah Hayom has no access to them. On Android, preferences and study progress may be backed up privately through Android Auto Backup (configured via backup_rules.xml and data_extraction_rules.xml, excluding device-specific local state); Torah Hayom has no access to your backup.</span>
         </li>
         <li>
-          <strong data-i18n="privWidgetsLabel">Widgets &amp; Local Reminders</strong><span data-i18n="colon">: </span><span data-i18n="privWidgetsBody">Widgets read your settings strictly on your device, and reminders are local notifications scheduled on your device without external servers. You can disable reminders at any time in Settings.</span>
+          <strong data-i18n="privWidgetsLabel">Widgets &amp; Local Reminders</strong><span data-i18n="colon">: </span><span data-i18n="privWidgetsBody">Home Screen widgets on iPhone and Android read your settings strictly on your device, and reminders are local notifications scheduled on your device without external servers. You can disable reminders at any time in Settings.</span>
         </li>
         <li>
-          <strong data-i18n="privOfflineLabel">Offline Library</strong><span data-i18n="colon">: </span><span data-i18n="privOfflineBody">All texts, commentaries, and search indexes are bundled inside the app. Reading and searching never contact any server.</span>
+          <strong data-i18n="privOfflineLabel">Offline Library</strong><span data-i18n="colon">: </span><span data-i18n="privOfflineBody">All texts, commentaries, and full-text search indexes are bundled inside the app on both iOS and Android. Reading and searching never contact any server.</span>
         </li>
         <li>
-          <strong data-i18n="privTipsLabel">Optional Voluntary Tips</strong><span data-i18n="colon">: </span><span data-i18n="privTipsBody">Optional voluntary tips are processed solely by Apple through StoreKit. Torah Hayom collects no payment details and no personal information.</span>
+          <strong data-i18n="privTipsLabel">Optional Voluntary Developer Support</strong><span data-i18n="colon">: </span><span data-i18n="privTipsBody">Optional voluntary developer support is processed exclusively through Apple StoreKit 2 on iOS and Google Play Billing (9.2.1) on Android. Torah Hayom collects no payment details and no personal information, and unlocks no paid features.</span>
         </li>
         <li>
-          <strong data-i18n="privDeleteLabel">Data Deletion</strong><span data-i18n="colon">: </span><span data-i18n="privDeleteBody">Deleting the app erases all data stored on your device. To also remove iCloud sync data, turn off or delete Torah Hayom's data in iOS Settings › [Your Name] › iCloud.</span>
+          <strong data-i18n="privDeleteLabel">Data Deletion (iOS &amp; Android)</strong><span data-i18n="colon">: </span><span data-i18n="privDeleteBody">On iOS: uninstalling the app erases all data stored on your iPhone; to also remove iCloud Key-Value Store sync data, open iOS Settings › [Your Name] › iCloud and turn off or delete Torah Hayom's data. On Android: uninstalling the app (or using Settings › Apps › Torah Hayom › Storage &amp; cache › Clear storage) erases all local data on your device; to also remove Android Auto Backup data, open Settings › Google › Backup (or your Google Account backup settings) and delete or disable app backup.</span>
         </li>
       </ul>
 
       <div class="static-i18n-summary" id="static-i18n-summary">
-        <p lang="fr"><strong>Confidentialité (FR) :</strong> Torah Hayom ne collecte aucune donnée personnelle : aucun compte, aucune publicité, aucun traceur, aucune statistique. La position (si autorisée, uniquement app ouverte) reste sur l'appareil pour les zmanim, Chabbat avec altitude et la boussole vers Jérusalem (géocodage de ville via Apple selon sa politique). Les réglages et l'étude restent sur l'appareil (et dans ton propre compte iCloud si activé, sans accès pour Torah Hayom), les widgets et rappels sont locaux, la bibliothèque est 100 % hors ligne, et les dons volontaires facultatifs passent uniquement par Apple StoreKit.</p>
-        <p class="he" lang="he"><strong>פרטיות (עברית):</strong> תורה היום אינה אוספת שום מידע אישי: אין חשבון, אין פרסומות, אין מעקב ואין אנליטיקה. המיקום (אם אושר, רק כשהאפליקציה פתוחה) נשאר במכשיר לחישוב זמנים, שבת וגובה ולמצפן לירושלים (שמות ערים באמצעות שירות Apple). ההגדרות וההתקדמות בלימוד נשמרות במכשיר ובחשבון ה-iCloud האישי שלך בלבד, הווידג׳טים והתזכורות מקומיים, הספרייה כולה לא מקוונת, ותמיכה התנדבותית עוברת אך ורק דרך Apple StoreKit.</p>
+        <p lang="fr"><strong>Confidentialité (FR — iPhone &amp; Android) :</strong> Torah Hayom ne collecte aucune donnée personnelle : aucun compte, aucune publicité, aucun traceur, aucune statistique. La position (uniquement si autorisée et app ouverte) reste locale pour les calculs solaires des zmanim et la boussole vers Jérusalem : Apple CoreLocation et Apple Geocoder à la demande sur iOS ; localisation au premier plan sans ACCESS_BACKGROUND_LOCATION et Android Geocoder sur Android. Les réglages et l'avancement d'étude restent sur l'appareil (iCloud Key-Value Store sur iOS, Android Auto Backup via backup_rules.xml et data_extraction_rules.xml sur Android, sans accès pour Torah Hayom). Le soutien volontaire au développeur, facultatif, passe uniquement par Apple StoreKit 2 (iOS) ou Google Play Billing 9.2.1 (Android). Suppression des données : désinstaller l'app efface les données locales ; supprimer aussi la sauvegarde cloud via Réglages › [Ton nom] › iCloud (iOS) ou Paramètres › Google › Sauvegarde (Android).</p>
+        <p class="he" lang="he"><strong>פרטיות (עברית — iPhone ו-Android):</strong> תורה היום אינה אוספת שום מידע אישי: אין חשבון, אין פרסומות, אין מעקב ואין אנליטיקה. המיקום (אם אושר, ורק כשהאפליקציה פתוחה) נשאר במכשיר לחישוב הזמנים והמצפן לירושלים: Apple CoreLocation ו-Apple Geocoder ב-iOS; מיקום מקומי ללא ACCESS_BACKGROUND_LOCATION ו-Android Geocoder ב-Android. ההגדרות וההתקדמות נשמרות במכשיר (iCloud Key-Value Store ב-iOS ו-Android Auto Backup דרך backup_rules.xml ו-data_extraction_rules.xml ב-Android, ללא גישה לתורה היום). תמיכה התנדבותית במפתח מעובדת אך ורק דרך Apple StoreKit 2 (iOS) או Google Play Billing 9.2.1 (Android). למחיקת נתונים: הסרת האפליקציה מוחקת את הנתונים המקומיים, וניתן למחוק את גיבוי הענן בהגדרות iCloud (iOS) או הגדרות › Google › גיבוי (Android).</p>
       </div>
     </section>
 
     <section id="sources" aria-labelledby="sources-heading">
-      <h2 id="sources-heading" data-i18n="sourcesHeading">Sources</h2>
-      <p data-i18n="sourcesBody">Texts and editions come from open-licensed Jewish libraries — primarily Sefaria and its partner publishers (including the JPS 1985 and 1917 Tanakh, the William Davidson Talmud, Mishnah, Mishneh Torah, and classical commentaries) under their respective licenses. Where AI-assisted summaries or translations accompany texts without an existing open translation, review is ongoing; in case of any doubt, the original Hebrew text is authoritative.</p>
+      <h2 id="sources-heading" data-i18n="sourcesHeading">Sources &amp; Open Licenses</h2>
+      <p data-i18n="sourcesBody">Texts and editions come from open-licensed Jewish libraries — primarily Sefaria, Hebrew Wikisource, Hebcal.com, and partner publishers (including the JPS 1985 &amp; 1917 Tanakh, the William Davidson Talmud, Mishnah, Mishneh Torah, classical commentaries, and 4 Siddurim) under their respective licenses (Public Domain, CC0, CC-BY 4.0, CC-BY-SA 4.0, and CC-BY-NC 4.0). Complete author, translator, and license attributions are available inside the app under Settings › Sources. AI-assisted French translations or summaries derived from CC-BY-SA Hebrew texts are released under CC-BY-SA 4.0; review is ongoing and, in case of any doubt, the original Hebrew text is authoritative.</p>
     </section>
 
     <section id="contact" aria-labelledby="contact-heading">
@@ -453,16 +583,34 @@
       <p>
         <span data-i18n="contactBody">A question, a text correction, or a feature idea: </span><a href="mailto:samuel.binisti@gmail.com">samuel.binisti@gmail.com</a>.
       </p>
-      <p class="contact-secondary">
-        <span data-i18n="contactSupportLead">Torah Hayom is an independent project with no ads and no subscription. </span><a id="contact-support-link" href="soutenir.html?lang=en" data-i18n="contactSupportLink">Support Samuel ›</a>
+      <p class="contact-secondary" data-i18n="contactIndependentNote">
+        Torah Hayom is an independent project with no ads, no subscription, and 100% open access to every feature on iPhone and Android.
       </p>
     </section>
   </main>
 
   <footer>
-    <span data-i18n="footerMeta">Torah Hayom · Independent app by Samuel Binisti · Updated December 2026</span>
-    <span aria-hidden="true"> · </span>
-    <a id="footer-support-link" href="soutenir.html?lang=en" data-i18n="footerSupport">Support</a>
+    <div class="store-badges store-badges-centered" role="group" aria-label="Download Torah Hayom" data-i18n-aria="storeBadgesAria">
+      <a class="store-badge" href="https://apps.apple.com/app/id6821950880" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.96 1.07.08 2.16-.52 2.83-1.33Z"/>
+        </svg>
+        <span class="store-badge-copy">
+          <span class="store-badge-kicker" data-i18n="appStoreKicker">Download on the</span>
+          <span class="store-badge-name" data-i18n="appStoreName">App Store</span>
+        </span>
+      </a>
+      <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.samuelbinisti.torahayom" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M3.609 1.814L13.792 12 3.61 22.186a1.78 1.78 0 0 1-.61-1.34V3.154c0-.53.23-.998.609-1.34zm11.244 11.244l2.742 2.742-11.23 6.382 8.488-9.124zm3.822-3.822l2.14 1.216c.914.52.914 1.576 0 2.096l-2.14 1.216-2.99-2.264 2.99-2.264zM6.365 1.818l11.23 6.382-2.742 2.742-8.488-9.124z"/>
+        </svg>
+        <span class="store-badge-copy">
+          <span class="store-badge-kicker" data-i18n="playStoreKicker">Get it on</span>
+          <span class="store-badge-name" data-i18n="playStoreName">Google Play</span>
+        </span>
+      </a>
+    </div>
+    <span data-i18n="footerMeta">Torah Hayom · Independent app by Samuel Binisti · iPhone &amp; Android · Updated December 2026</span>
   </footer>
 </div>
 
@@ -473,12 +621,16 @@
   const I18N = {
     en: {
       pageTitle: "Torah Hayom — Help, Support & Privacy Policy",
-      metaDescription: "Torah Hayom: daily Torah study, prayer, Halacha, and Zmanim offline in Hebrew, English, and French. Help, Privacy Policy, Sources, and Contact.",
+      metaDescription: "Torah Hayom: daily Torah study, prayer (4 Nusachim), Halacha, Zmanim, and nearly 600 Jewish texts offline in Hebrew, English, and French — free and ad-free on iPhone & Android.",
       navLabel: "Navigation",
       langLabel: "Choose language",
       quickNavLabel: "Page sections",
-      supportNavLabel: "Support",
-      kicker: "Torah Hayom · iPhone, iPad & Mac",
+      storeBadgesAria: "Download Torah Hayom on App Store and Google Play",
+      appStoreKicker: "Download on the",
+      appStoreName: "App Store",
+      playStoreKicker: "Get it on",
+      playStoreName: "Google Play",
+      kicker: "Torah Hayom · iPhone & Android",
       brand: "Torah Hayom",
       titleSuffix: " — Help & Privacy",
       lead: "Daily Torah study, prayer, Halacha, and Zmanim in Hebrew, English, and French — offline, with no ads, no subscription, and open access.",
@@ -501,38 +653,40 @@
       helpZmanimLabel: "Zmanim & Calendar",
       helpZmanimBody: "Tap the location name to choose any city or use your current position (with elevation support) for accurate halachic times, Shabbat candle lighting and Havdalah, the Hebrew calendar, and the Jerusalem compass.",
       helpWidgetsLabel: "4 Home Screen Widgets",
-      helpWidgetsBody: "Long-press your Home Screen › \"+\" › Torah Hayom to add Daily Halacha, Daily Zmanim, Torah & Mussar Quotes, or Tanakh Verse.",
+      helpWidgetsBody: "Available on both iPhone and Android: long-press your Home Screen to add Daily Halacha, Daily Zmanim, Torah & Mussar Quotes, or Tanakh Verse.",
       privacyHeading: "Privacy Policy",
-      privacyIntro: "Torah Hayom collects zero personal data. No user account, no advertising, no trackers, and no analytics.",
-      privLocationLabel: "Location",
-      privLocationBody: "Used only while the app is open (and only if you grant permission) to compute local Zmanim and Shabbat times with elevation and to orient the Jerusalem compass. Your coordinates stay on your device. To display your city name or search for a city, the app uses Apple's geocoding service, which receives the position or search query under Apple's privacy policy.",
-      privSyncLabel: "Settings & Study Progress",
-      privSyncBody: "Your preferences, study tracks, reading progress, and personal dates are stored on your device. If iCloud is enabled, they sync privately through your own Apple iCloud account so you can access them on your other devices; Torah Hayom has no access to them.",
+      privacyIntro: "Torah Hayom collects zero personal data on iPhone and Android. No user account, no advertising, no trackers, and no analytics.",
+      privLocationLabel: "Location (iOS & Android)",
+      privLocationBody: "Used solely while the app is open (and only if you grant permission) to compute local solar Zmanim and Shabbat times with elevation and orient the Jerusalem compass. On iOS, Apple CoreLocation computes solar times locally and never transmits your coordinates to any third party; city name resolution uses Apple Geocoder on demand under Apple's privacy policy. On Android, foreground-only location is used locally without background location access (no ACCESS_BACKGROUND_LOCATION); city name resolution uses Android's Geocoder on demand under your platform provider's privacy policy.",
+      privSyncLabel: "Settings, Preferences & Study Progress",
+      privSyncBody: "Your preferences, study tracks, reading progress, and personal dates are stored locally on your device. On iOS, if iCloud is enabled, they sync privately through your own Apple iCloud Key-Value Store; Torah Hayom has no access to them. On Android, preferences and study progress may be backed up privately through Android Auto Backup (configured via backup_rules.xml and data_extraction_rules.xml, excluding device-specific local state); Torah Hayom has no access to your backup.",
       privWidgetsLabel: "Widgets & Local Reminders",
-      privWidgetsBody: "Widgets read your settings strictly on your device, and reminders are local notifications scheduled on your device without external servers. You can disable reminders at any time in Settings.",
+      privWidgetsBody: "Home Screen widgets on iPhone and Android read your settings strictly on your device, and reminders are local notifications scheduled on your device without external servers. You can disable reminders at any time in Settings.",
       privOfflineLabel: "Offline Library",
-      privOfflineBody: "All texts, commentaries, and search indexes are bundled inside the app. Reading and searching never contact any server.",
-      privTipsLabel: "Optional Voluntary Tips",
-      privTipsBody: "Optional voluntary tips are processed solely by Apple through StoreKit. Torah Hayom collects no payment details and no personal information.",
-      privDeleteLabel: "Data Deletion",
-      privDeleteBody: "Deleting the app erases all data stored on your device. To also remove iCloud sync data, turn off or delete Torah Hayom's data in iOS Settings › [Your Name] › iCloud.",
-      sourcesHeading: "Sources",
-      sourcesBody: "Texts and editions come from open-licensed Jewish libraries — primarily Sefaria and its partner publishers (including the JPS 1985 and 1917 Tanakh, the William Davidson Talmud, Mishnah, Mishneh Torah, and classical commentaries) under their respective licenses. Where AI-assisted summaries or translations accompany texts without an existing open translation, review is ongoing; in case of any doubt, the original Hebrew text is authoritative.",
+      privOfflineBody: "All texts, commentaries, and full-text search indexes are bundled inside the app on both iOS and Android. Reading and searching never contact any server.",
+      privTipsLabel: "Optional Voluntary Developer Support",
+      privTipsBody: "Optional voluntary developer support is processed exclusively through Apple StoreKit 2 on iOS and Google Play Billing (9.2.1) on Android. Torah Hayom collects no payment details and no personal information, and unlocks no paid features.",
+      privDeleteLabel: "Data Deletion (iOS & Android)",
+      privDeleteBody: "On iOS: uninstalling the app erases all data stored on your iPhone; to also remove iCloud Key-Value Store sync data, open iOS Settings › [Your Name] › iCloud and turn off or delete Torah Hayom's data. On Android: uninstalling the app (or using Settings › Apps › Torah Hayom › Storage & cache › Clear storage) erases all local data on your device; to also remove Android Auto Backup data, open Settings › Google › Backup (or your Google Account backup settings) and delete or disable app backup.",
+      sourcesHeading: "Sources & Open Licenses",
+      sourcesBody: "Texts and editions come from open-licensed Jewish libraries — primarily Sefaria, Hebrew Wikisource, Hebcal.com, and partner publishers (including the JPS 1985 & 1917 Tanakh, the William Davidson Talmud, Mishnah, Mishneh Torah, classical commentaries, and 4 Siddurim) under their respective licenses (Public Domain, CC0, CC-BY 4.0, CC-BY-SA 4.0, and CC-BY-NC 4.0). Complete author, translator, and license attributions are available inside the app under Settings › Sources. AI-assisted French translations or summaries derived from CC-BY-SA Hebrew texts are released under CC-BY-SA 4.0; review is ongoing and, in case of any doubt, the original Hebrew text is authoritative.",
       contactHeading: "Contact",
       contactBody: "A question, a text correction, or a feature idea: ",
-      contactSupportLead: "Torah Hayom is an independent project with no ads and no subscription. ",
-      contactSupportLink: "Support Samuel ›",
-      footerMeta: "Torah Hayom · Independent app by Samuel Binisti · Updated December 2026",
-      footerSupport: "Support"
+      contactIndependentNote: "Torah Hayom is an independent project with no ads, no subscription, and 100% open access to every feature on iPhone and Android.",
+      footerMeta: "Torah Hayom · Independent app by Samuel Binisti · iPhone & Android · Updated December 2026"
     },
     fr: {
       pageTitle: "Torah Hayom — Aide et confidentialité",
-      metaDescription: "Torah Hayom : l'étude, la prière, la halakha et les horaires du jour hors ligne en hébreu, français et anglais. Aide, confidentialité, sources et contact.",
+      metaDescription: "Torah Hayom : l'étude, la prière (4 noussa'him), la halakha, les horaires du jour et près de 600 textes hors ligne en hébreu, français et anglais — gratuit et sans publicité sur iPhone & Android.",
       navLabel: "Navigation",
       langLabel: "Choisir la langue",
       quickNavLabel: "Sections de la page",
-      supportNavLabel: "Soutenir",
-      kicker: "Torah Hayom · iPhone, iPad et Mac",
+      storeBadgesAria: "Télécharger Torah Hayom sur l'App Store et Google Play",
+      appStoreKicker: "Télécharger sur",
+      appStoreName: "l'App Store",
+      playStoreKicker: "Disponible sur",
+      playStoreName: "Google Play",
+      kicker: "Torah Hayom · iPhone & Android",
       brand: "Torah Hayom",
       titleSuffix: " — Aide et confidentialité",
       lead: "L'étude, la prière, la halakha et les horaires du jour en hébreu, français et anglais — hors ligne, sans publicité, sans abonnement et en accès ouvert.",
@@ -555,38 +709,40 @@
       helpZmanimLabel: "Horaires et Calendrier",
       helpZmanimBody: "touche le nom du lieu pour choisir une ville ou utiliser ta position (avec prise en compte de l'altitude) afin d'obtenir les zmanim, l'entrée et la sortie de Chabbat, le calendrier hébraïque et la boussole vers Jérusalem.",
       helpWidgetsLabel: "4 Widgets sur l'écran d'accueil",
-      helpWidgetsBody: "appui long sur l'écran d'accueil › « + » › Torah Hayom : Halakha du jour, Horaires du jour, Citations de Torah & Moussar ou Verset du Tanakh.",
+      helpWidgetsBody: "disponibles sur iPhone et Android : appui long sur l'écran d'accueil pour ajouter Halakha du jour, Horaires du jour, Citations de Torah & Moussar ou Verset du Tanakh.",
       privacyHeading: "Confidentialité",
-      privacyIntro: "Torah Hayom ne collecte aucune donnée personnelle. Aucun compte, aucune publicité, aucun traceur et aucune statistique.",
-      privLocationLabel: "Position",
-      privLocationBody: "utilisée uniquement lorsque l'app est ouverte (et seulement si tu l'autorises) pour calculer les horaires (zmanim, Chabbat) avec l'altitude et orienter la boussole vers Jérusalem. Tes coordonnées restent sur ton appareil. Pour afficher le nom de ta ville ou en rechercher une, l'app utilise le service de géocodage d'Apple, soumis à la politique de confidentialité d'Apple.",
-      privSyncLabel: "Réglages et étude",
-      privSyncBody: "tes préférences, programmes d'étude, avancement et dates personnelles restent sur ton appareil. Si iCloud est activé, ils sont synchronisés en privé via ton propre compte iCloud pour les retrouver sur tes autres appareils : Torah Hayom n'y a aucun accès.",
+      privacyIntro: "Torah Hayom ne collecte aucune donnée personnelle sur iPhone ni sur Android. Aucun compte, aucune publicité, aucun traceur et aucune statistique.",
+      privLocationLabel: "Position (iOS & Android)",
+      privLocationBody: "utilisée uniquement lorsque l'app est ouverte (et seulement si tu l'autorises) pour calculer localement les horaires solaires (zmanim, Chabbat) avec l'altitude et orienter la boussole vers Jérusalem. Sur iOS, Apple CoreLocation effectue le calcul localement sans jamais transmettre tes coordonnées à un tiers ; le nom de la ville utilise Apple Geocoder à la demande, soumis à la politique de confidentialité d'Apple. Sur Android, la localisation est strictement au premier plan sans accès en arrière-plan (aucun ACCESS_BACKGROUND_LOCATION) ; le nom de la ville utilise le Geocoder Android à la demande selon la politique de ton système.",
+      privSyncLabel: "Réglages, préférences et avancement d'étude",
+      privSyncBody: "tes préférences, programmes d'étude, avancement et dates personnelles sont enregistrés localement sur ton appareil. Sur iOS, si iCloud est activé, ils sont synchronisés en privé via ton propre iCloud Key-Value Store : Torah Hayom n'y a aucun accès. Sur Android, les préférences et l'avancement d'étude peuvent être sauvegardés en privé via Android Auto Backup (configuré par backup_rules.xml et data_extraction_rules.xml, hors état local propre à l'appareil) : Torah Hayom n'a aucun accès à ta sauvegarde.",
       privWidgetsLabel: "Widgets et rappels locaux",
-      privWidgetsBody: "les widgets lisent tes réglages uniquement sur ton appareil, et les rappels sont des notifications locales programmées sur ton appareil sans serveur externe. Tu peux les désactiver à tout moment dans les réglages.",
+      privWidgetsBody: "les widgets sur iPhone et Android lisent tes réglages uniquement sur ton appareil, et les rappels sont des notifications locales programmées sur l'appareil sans serveur externe. Tu peux les désactiver à tout moment dans les réglages.",
       privOfflineLabel: "Bibliothèque hors ligne",
-      privOfflineBody: "tous les textes, commentaires et index de recherche sont inclus dans l'app : la lecture et la recherche ne contactent aucun serveur.",
-      privTipsLabel: "Soutien volontaire facultatif",
-      privTipsBody: "les gestes de soutien volontaires sont traités uniquement par Apple via StoreKit. Torah Hayom ne collecte aucune donnée de paiement ni aucune donnée personnelle.",
-      privDeleteLabel: "Suppression des données",
-      privDeleteBody: "supprimer l'app efface toutes les données stockées sur ton appareil. Pour effacer aussi la synchronisation iCloud, désactive ou supprime les données de Torah Hayom dans Réglages › [Ton nom] › iCloud.",
-      sourcesHeading: "Sources",
-      sourcesBody: "Les textes et éditions proviennent de bibliothèques sous licences ouvertes — principalement Sefaria et ses éditeurs partenaires (dont le Tanakh JPS 1985 et 1917, le Talmud William Davidson, la Michna, le Michné Torah et les commentaires classiques) sous leurs licences respectives. Lorsque des résumés ou traductions assistés par intelligence artificielle accompagnent un texte sans traduction ouverte existante, la relecture est continue : en cas de doute, le texte hébreu original fait foi.",
+      privOfflineBody: "tous les textes, commentaires et index de recherche sont embarqués dans l'app sur iOS et Android : la lecture et la recherche ne contactent aucun serveur.",
+      privTipsLabel: "Soutien volontaire au développeur (facultatif)",
+      privTipsBody: "le soutien volontaire facultatif au développeur est traité exclusivement par Apple StoreKit 2 sur iOS et par Google Play Billing (9.2.1) sur Android. Torah Hayom ne collecte aucune donnée de paiement ni aucune donnée personnelle, et ne débloque aucune fonctionnalité payante.",
+      privDeleteLabel: "Suppression des données (iOS & Android)",
+      privDeleteBody: "sur iOS : supprimer l'app efface toutes les données stockées sur ton iPhone ; pour effacer aussi la synchronisation iCloud Key-Value Store, ouvre Réglages › [Ton nom] › iCloud et désactive ou supprime les données de Torah Hayom. Sur Android : désinstaller l'app (ou ouvrir Paramètres › Applications › Torah Hayom › Stockage et cache › Effacer les données) efface toutes les données locales ; pour supprimer aussi la sauvegarde Android Auto Backup, ouvre Paramètres › Google › Sauvegarde (ou les paramètres de sauvegarde de ton compte Google) et supprime ou désactive la sauvegarde.",
+      sourcesHeading: "Sources et licences ouvertes",
+      sourcesBody: "Les textes et éditions proviennent de bibliothèques sous licences ouvertes — principalement Sefaria, Wikisource hébreu, Hebcal.com et leurs éditeurs partenaires (dont le Tanakh JPS 1985 et 1917, le Talmud William Davidson, la Michna, le Michné Torah, les commentaires classiques et 4 siddourim) sous leurs licences respectives (Domaine Public, CC0, CC-BY 4.0, CC-BY-SA 4.0 et CC-BY-NC 4.0). L'inventaire complet des auteurs, traducteurs et licences est consultable dans l'app via Réglages › Sources. Les traductions ou adaptations françaises assistées par IA dérivées de textes hébreux CC-BY-SA sont publiées sous licence CC-BY-SA 4.0 ; la relecture est continue et, en cas de doute, le texte hébreu original fait foi.",
       contactHeading: "Contact",
       contactBody: "Une question, une erreur dans un texte ou une idée : ",
-      contactSupportLead: "Torah Hayom est un projet indépendant, sans publicité et sans abonnement. ",
-      contactSupportLink: "Soutenir Samuel ›",
-      footerMeta: "Torah Hayom · Application indépendante par Samuel Binisti · Mise à jour décembre 2026",
-      footerSupport: "Soutenir"
+      contactIndependentNote: "Torah Hayom est un projet indépendant, sans publicité, sans abonnement et offrant un accès ouvert à 100 % des fonctionnalités sur iPhone et Android.",
+      footerMeta: "Torah Hayom · Application indépendante par Samuel Binisti · iPhone & Android · Mise à jour décembre 2026"
     },
     he: {
       pageTitle: "תורה היום — עזרה ופרטיות",
-      metaDescription: "תורה היום: לימוד תורה, תפילה, הלכה יומית וזמני היום במצב לא מקוון בעברית, באנגלית ובצרפתית. עזרה, מדיניות פרטיות, מקורות ויצירת קשר.",
+      metaDescription: "תורה היום: לימוד תורה, תפילה (4 נוסחים), הלכה יומית, זמני היום וכ-600 ספרי קודש במצב לא מקוון בעברית, באנגלית ובצרפתית — חינם וללא פרסומות ב-iPhone וב-Android.",
       navLabel: "ניווט",
       langLabel: "בחירת שפה",
       quickNavLabel: "חלקי הדף",
-      supportNavLabel: "תמיכה",
-      kicker: "תורה היום · iPhone, iPad ו-Mac",
+      storeBadgesAria: "הורדת תורה היום מ-App Store ומ-Google Play",
+      appStoreKicker: "הורדה מ־",
+      appStoreName: "App Store",
+      playStoreKicker: "הורדה מ־",
+      playStoreName: "Google Play",
+      kicker: "תורה היום · iPhone ו-Android",
       brand: "תורה היום",
       titleSuffix: " — עזרה ופרטיות",
       lead: "לימוד תורה, תפילה, הלכה יומית וזמני היום בעברית, באנגלית ובצרפתית — במצב לא מקוון, ללא פרסומות, ללא מנוי ובגישה פתוחה.",
@@ -609,29 +765,27 @@
       helpZmanimLabel: "זמנים ולוח שנה",
       helpZmanimBody: "לחץ על שם המיקום כדי לבחור עיר או להשתמש במיקום הנוכחי שלך (כולל חישוב גובה) לזמני היום, הדלקת נרות והבדלה, לוח השנה העברי ומצפן לכיוון ירושלים.",
       helpWidgetsLabel: "4 ווידג׳טים למסך הבית",
-      helpWidgetsBody: "לחיצה ארוכה על מסך הבית › «+» › תורה היום להוספת הלכה יומית, זמני היום, ציטוטי תורה ומוסר או פסוק מהתנ״ך.",
+      helpWidgetsBody: "זמינים ב-iPhone וב-Android: לחיצה ארוכה על מסך הבית להוספת הלכה יומית, זמני היום, ציטוטי תורה ומוסר או פסוק מהתנ״ך.",
       privacyHeading: "מדיניות פרטיות",
-      privacyIntro: "תורה היום אינה אוספת שום מידע אישי. אין חשבון משתמש, אין פרסומות, אין כלי מעקב ואין אנליטיקה.",
-      privLocationLabel: "מיקום",
-      privLocationBody: "משמש רק בזמן שהאפליקציה פתוחה (ורק אם אישרת זאת) לחישוב זמני היום ושבת כולל גובה ולכיוון המצפן לירושלים. נתוני המיקום נשארים במכשיר שלך. להצגת שם העיר או לחיפוש עיר, האפליקציה משתמשת בשירות הגיאוקודינג של Apple בהתאם למדיניות הפרטיות של Apple.",
-      privSyncLabel: "הגדרות והתקדמות בלימוד",
-      privSyncBody: "ההעדפות, מסלולי הלימוד, ההתקדמות והתאריכים האישיים שלך נשמרים במכשיר. אם iCloud מופעל, הם מסונכרנים באופן פרטי דרך חשבון ה-iCloud האישי שלך כדי שתוכל לגשת אליהם ממכשירים אחרים — לתורה היום אין כל גישה אליהם.",
+      privacyIntro: "תורה היום אינה אוספת שום מידע אישי ב-iPhone וב-Android. אין חשבון משתמש, אין פרסומות, אין כלי מעקב ואין אנליטיקה.",
+      privLocationLabel: "מיקום (iOS ו-Android)",
+      privLocationBody: "משמש רק בזמן שהאפליקציה פתוחה (ורק אם אישרת זאת) לחישוב מקומי של זמני היום ושבת כולל גובה ולכיוון המצפן לירושלים. ב-iOS, מנוע Apple CoreLocation מחשב את הזמנים מקומית ואינו שולח את המיקום לצד שלישי; הצגת שם העיר נעשית לפי דרישה דרך Apple Geocoder בהתאם למדיניות הפרטיות של Apple. ב-Android, המיקום משמש מקומית בקדמה בלבד ללא גישה ברקע (ללא ACCESS_BACKGROUND_LOCATION); הצגת שם העיר נעשית לפי דרישה דרך Android Geocoder בהתאם למדיניות ספק המערכת.",
+      privSyncLabel: "הגדרות, העדפות והתקדמות בלימוד",
+      privSyncBody: "ההעדפות, מסלולי הלימוד, ההתקדמות והתאריכים האישיים שלך נשמרים מקומית במכשיר. ב-iOS, אם iCloud מופעל, הם מסונכרנים באופן פרטי דרך iCloud Key-Value Store האישי שלך — לתורה היום אין כל גישה אליהם. ב-Android, ההעדפות וההתקדמות עשויות להיות מגובות באופן פרטי באמצעות Android Auto Backup (לפי backup_rules.xml ו-data_extraction_rules.xml, ללא נתוני מכשיר מקומיים) — לתורה היום אין כל גישה לגיבוי.",
       privWidgetsLabel: "ווידג׳טים ותזכורות מקומיות",
-      privWidgetsBody: "הווידג׳טים קוראים את ההגדרות אך ורק במכשיר שלך, והתזכורות הן התראות מקומיות המתוזמנות במכשיר ללא שרתים חיצוניים. ניתן לכבות אותן בכל עת בהגדרות.",
+      privWidgetsBody: "הווידג׳טים ב-iPhone וב-Android קוראים את ההגדרות אך ורק במכשיר שלך, והתזכורות הן התראות מקומיות המתוזמנות במכשיר ללא שרתים חיצוניים. ניתן לכבות אותן בכל עת בהגדרות.",
       privOfflineLabel: "ספרייה לא מקוונת",
-      privOfflineBody: "כל הטקסטים, הפירושים ומדד החיפוש כלולים בתוך האפליקציה. הקריאה והחיפוש אינם יוצרים קשר עם שום שרת.",
-      privTipsLabel: "תמיכה התנדבותית אופציונלית",
-      privTipsBody: "תמיכה מרצון מעובדת אך ורק על ידי Apple באמצעות StoreKit. תורה היום אינה אוספת פרטי תשלום או כל מידע אישי.",
-      privDeleteLabel: "מחיקת נתונים",
-      privDeleteBody: "מחיקת האפליקציה מוחקת את כל הנתונים השמורים במכשיר. כדי למחוק גם את נתוני הסנכרון ב-iCloud, כבה או מחק את נתוני תורה היום בהגדרות › [השם שלך] › iCloud.",
-      sourcesHeading: "מקורות",
-      sourcesBody: "הטקסטים והמהדורות מגיעים מספריות תורניות ברישיון פתוח — בעיקר Sefaria ושותפיה (כולל תנ״ך JPS 1985 ו-1917, תלמוד מהדורת William Davidson, משנה, משנה תורה ופרשנים קלאסיים) תחת רישיונותיהם בהתאמה. במקומות שבהם מוצגים סיכומים או תרגומים בסיוע בינה מלאכותית לטקסטים ללא תרגום פתוח קיים, ההגהה מתמשכת; בכל מקרה של ספק, הנוסח העברי המקורי הוא הקובע.",
+      privOfflineBody: "כל הטקסטים, הפירושים ומדד החיפוש כלולים בתוך האפליקציה ב-iOS וב-Android. הקריאה והחיפוש אינם יוצרים קשר עם שום שרת.",
+      privTipsLabel: "תמיכה התנדבותית אופציונלית במפתח",
+      privTipsBody: "תמיכה התנדבותית אופציונלית במפתח מעובדת אך ורק דרך Apple StoreKit 2 ב-iOS ודרך Google Play Billing (9.2.1) ב-Android. תורה היום אינה אוספת פרטי תשלום או מידע אישי, ואינה פותחת תכונות בתשלום.",
+      privDeleteLabel: "מחיקת נתונים (iOS ו-Android)",
+      privDeleteBody: "ב-iOS: הסרת האפליקציה מוחקת את כל הנתונים השמורים ב-iPhone; כדי למחוק גם את נתוני הסנכרון ב-iCloud Key-Value Store, פתח הגדרות › [השם שלך] › iCloud וכבה או מחק את נתוני תורה היום. ב-Android: הסרת האפליקציה (או הגדרות › אפליקציות › תורה היום › אחסון ומטמון › נקה אחסון) מוחקת את כל הנתונים המקומיים; כדי למחוק גם את גיבוי Android Auto Backup, פתח הגדרות › Google › גיבוי (או הגדרות הגיבוי של חשבון Google שלך) ומחק או השבת את הגיבוי.",
+      sourcesHeading: "מקורות ורישיונות פתוחים",
+      sourcesBody: "הטקסטים והמהדורות מגיעים מספריות תורניות ברישיון פתוח — בעיקר Sefaria, ויקיטקסט העברי, Hebcal.com ושותפיהם (כולל תנ״ך JPS 1985 ו-1917, תלמוד מהדורת William Davidson, משנה, משנה תורה, פרשנים קלאסיים ו-4 סידורים) תחת רישיונותיהם בהתאמה (נחלת הכלל, CC0, CC-BY 4.0, CC-BY-SA 4.0 ו-CC-BY-NC 4.0). פירוט מלא של המחברים, המתרגמים והרישיונות זמין בתוך האפליקציה תחת הגדרות › מקורות. תרגומים או סיכומים לצרפתית בסיוע בינה מלאכותית הנגזרים מטקסטים עבריים ברישיון CC-BY-SA מופצים תחת רישיון CC-BY-SA 4.0; ההגהה מתמשכת ובכל מקרה של ספק הנוסח העברי המקורי הוא הקובע.",
       contactHeading: "יצירת קשר",
       contactBody: "שאלה, תיקון טקסט או הצעה לשיפור: ",
-      contactSupportLead: "תורה היום היא אפליקציה עצמאית ללא פרסומות וללא מנוי. ",
-      contactSupportLink: "לתמוך בשמואל ‹",
-      footerMeta: "תורה היום · אפליקציה עצמאית מאת שמואל בניסטי · עודכן בדצמבר 2026",
-      footerSupport: "תמיכה"
+      contactIndependentNote: "תורה היום היא אפליקציה עצמאית ללא פרסומות, ללא מנוי ועם גישה פתוחה ומלאה לכל התכונות ב-iPhone וב-Android.",
+      footerMeta: "תורה היום · אפליקציה עצמאית מאת שמואל בניסטי · iPhone ו-Android · עודכן בדצמבר 2026"
     }
   };
 
@@ -641,9 +795,6 @@
   const langSwitch = document.getElementById("lang-switch");
   const quickNav = document.getElementById("quick-nav");
   const langButtons = Array.from(document.querySelectorAll(".lang-btn"));
-  const supportPageLink = document.getElementById("support-page-link");
-  const contactSupportLink = document.getElementById("contact-support-link");
-  const footerSupportLink = document.getElementById("footer-support-link");
   const pillHelp = document.getElementById("pill-help");
   const pillPrivacy = document.getElementById("pill-privacy");
   const staticSummary = document.getElementById("static-i18n-summary");
@@ -660,11 +811,9 @@
   function resolveInitialLang() {
     const params = new URLSearchParams(window.location.search);
 
-    // 1. Explicit URL query ?lang=en|fr|he
     const fromQuery = normalizeLang(params.get("lang"));
     if (fromQuery) return fromQuery;
 
-    // 2 & 3. Hash anchor hint when no explicit ?lang=
     const hash = String(window.location.hash || "").trim().toLowerCase();
     if (hash === "#privacy" || hash === "#support" || hash === "#help") {
       return "en";
@@ -673,7 +822,6 @@
       return "fr";
     }
 
-    // 4. Browser language (he/iw -> he, fr -> fr, otherwise en)
     const navLangs = Array.isArray(navigator.languages) && navigator.languages.length
       ? navigator.languages
       : [navigator.language || ""];
@@ -701,6 +849,13 @@
     langSwitch.setAttribute("aria-label", dict.langLabel);
     quickNav.setAttribute("aria-label", dict.quickNavLabel);
 
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-aria");
+      if (key && typeof dict[key] === "string") {
+        el.setAttribute("aria-label", dict[key]);
+      }
+    });
+
     langButtons.forEach((btn) => {
       btn.setAttribute("aria-pressed", btn.dataset.lang === currentLang ? "true" : "false");
     });
@@ -712,10 +867,6 @@
       }
     });
 
-    const supportHref = `soutenir.html?lang=${currentLang}`;
-    supportPageLink.href = supportHref;
-    contactSupportLink.href = supportHref;
-    footerSupportLink.href = supportHref;
     pillHelp.href = dict.helpHref;
     pillPrivacy.href = dict.privacyHref;
 
@@ -740,7 +891,6 @@
 
   applyLanguage(currentLang, false);
 
-  // Ensure initial anchor navigation aligns cleanly after language swap
   if (window.location.hash && window.location.hash.length > 1) {
     const id = decodeURIComponent(window.location.hash.slice(1));
     const target = document.getElementById(id);
