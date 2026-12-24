@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://torahayom.com/">
+<title>Torah Hayom — Redirection vers torahayom.com</title>
+<script>
+(function () {
+  var path = (window.location.pathname || '/').toLowerCase();
+  var base = path.indexOf('/soutenir') === 0
+    ? 'https://torahayom.com/soutenir'
+    : 'https://torahayom.com/';
+  var target = base + (window.location.search || '') + (window.location.hash || '');
+  window.location.replace(target);
+})();
+</script>
+<meta http-equiv="refresh" content="0; url=https://torahayom.com/">
+<style>
+  :root {
+    --bg: #F4F3EF;
+    --card: #FFFFFF;
+    --line: #E6E2D8;
+    --text: #1C1C1E;
+    --muted: #636366;
+    --accent: #1D439E;
+    --gold: #755720;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0B0F1A;
+      --card: #131929;
+      --line: rgba(255, 255, 255, 0.1);
+      --text: #ECEEF3;
+      --muted: #A1A7B8;
+      --accent: #93ABEB;
+      --gold: #E5C582;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  }
+  main {
+    width: 100%;
+    max-width: 460px;
+    padding: 28px 24px;
+    border-radius: 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    text-align: center;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-family: ui-serif, Georgia, serif;
+    font-size: 24px;
+    color: var(--gold);
+  }
+  p {
+    margin: 0 0 18px;
+    color: var(--muted);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  a {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 12px;
+    color: var(--accent);
+    border: 1px solid var(--line);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  a.primary {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+  }
+</style>
+</head>
+<body>
+  <main>
+    <h1>Torah Hayom</h1>
+    <p>Le site Torah Hayom a déménagé sur <strong>torahayom.com</strong>.<br>Torah Hayom has moved to <strong>torahayom.com</strong>.</p>
+    <div class="links">
+      <a class="primary" href="https://torahayom.com/">torahayom.com</a>
+      <a href="https://torahayom.com/aide">Aide &amp; Confidentialité</a>
+      <a href="https://torahayom.com/soutenir">Soutenir</a>
+    </div>
+  </main>
+</body>
+</html>
